@@ -4,43 +4,47 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #0B1220;
+  --background: #0a0a0a;
   --foreground: #F7F8FA;
-  --card: #131c2e;
+  --card: rgba(255, 255, 255, 0.06);
   --card-foreground: #F7F8FA;
-  --popover: #141d2f;
+  --popover: rgba(255, 255, 255, 0.06);
   --popover-foreground: #F7F8FA;
-  --primary: #3B82F6;
-  --primary-foreground: #FFFFFF;
-  --secondary: #162032;
+  --primary: #c8a97e;
+  --primary-foreground: #0a0a0a;
+  --secondary: rgba(255, 255, 255, 0.04);
   --secondary-foreground: #F7F8FA;
-  --muted: #141d2f;
+  --muted: rgba(255, 255, 255, 0.04);
   --muted-foreground: #9B9B9B;
-  --accent: #0EA5E9;
-  --accent-foreground: #0B1220;
+  --accent: #d4b896;
+  --accent-foreground: #0a0a0a;
   --destructive: #FF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #1e2d44;
-  --input: #141d2f;
-  --ring: #3B82F6;
-  --chart-1: #3B82F6;
-  --chart-2: #0EA5E9;
-  --chart-3: #06B6D4;
-  --chart-4: #0EA5E9;
-  --chart-5: #6366F1;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.06);
+  --ring: #c8a97e;
+  --chart-1: #c8a97e;
+  --chart-2: #d4b896;
+  --chart-3: #b8956a;
+  --chart-4: #e0c9a6;
+  --chart-5: #a68b5b;
   --radius: 0.75rem;
-  --sidebar: #131c2e;
+  --sidebar: rgba(255, 255, 255, 0.04);
   --sidebar-foreground: #F7F8FA;
-  --sidebar-primary: #3B82F6;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #162032;
+  --sidebar-primary: #c8a97e;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: rgba(255, 255, 255, 0.04);
   --sidebar-accent-foreground: #F7F8FA;
-  --sidebar-border: #1e2d44;
-  --sidebar-ring: #3B82F6;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #c8a97e;
+  --warm-gold: #c8a97e;
+  --warm-sand: #d4b896;
+  --warm-glow: rgba(200, 169, 126, 0.15);
 }
 
 @theme inline {
   --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
   --font-mono: 'Geist Mono', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -106,9 +110,41 @@
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
+}
+@keyframes cinematic-reveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes text-reveal {
+  from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes warm-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 /* ===== UTILITY ANIMATIONS ===== */
@@ -117,46 +153,564 @@
 .animate-float-delayed { animation: float 6s ease-in-out 2s infinite; }
 .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
 .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
+.animate-fade-in { animation: fade-in 1s ease-out forwards; }
+.animate-cinematic-reveal { animation: cinematic-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-text-reveal { animation: text-reveal 0.8s ease-out forwards; }
+.animate-subtle-float { animation: subtle-float 8s ease-in-out infinite; }
+.animate-warm-pulse { animation: warm-pulse 4s ease-in-out infinite; }
+.animate-scale-in { animation: scale-in 0.6s ease-out forwards; }
+.animate-slide-in-left { animation: slide-in-left 0.8s ease-out forwards; }
+.animate-slide-in-right { animation: slide-in-right 0.8s ease-out forwards; }
 
-/* ===== GLASS MORPHISM ===== */
-.glass-nav {
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+
+/* ====================================================================
+   TRAIN WINDOW FRAME SYSTEM
+   Creates the illusion of looking through a train window at the video.
+   The video is the "landscape outside," and CSS layers build the
+   window frame, metallic borders, and train interior around it.
+   ==================================================================== */
+
+.train-window-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #1a1410;
+}
+
+/* The actual video — fills the entire viewport behind everything */
+.train-window-hero .video-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Subtle tint over the video — much lighter than before so landscape is visible */
+.train-window-hero .video-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 45%,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.15) 50%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+/* ---- Train Interior Frame ---- */
+/* This creates the window frame effect using an overlay with a transparent center */
+.train-window-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Top border — metallic gray bar */
+.train-frame-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 42px;
+  background: linear-gradient(180deg,
+    #3d3a36 0%,
+    #4a4640 40%,
+    #5a5650 60%,
+    #4a4640 80%,
+    #3d3a36 100%
+  );
+  z-index: 4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Bottom panel — gray metal panel with subtle texture */
+.train-frame-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(0deg,
+    #3a3632 0%,
+    #454140 30%,
+    #4d4944 50%,
+    #555150 70%,
+    #4a4640 85%,
+    #3d3a36 100%
+  );
+  z-index: 4;
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Bottom panel inner ledge/detail */
+.train-frame-bottom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5%;
+  right: 5%;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+  border-radius: 2px;
+}
+
+/* Left side — train interior with warm leather tones */
+.train-frame-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 4;
+  background: linear-gradient(90deg,
+    #2a1f15 0%,
+    #3d2e1f 30%,
+    #4a3825 50%,
+    #5a4530 65%,
+    rgba(90, 69, 48, 0.85) 80%,
+    rgba(90, 69, 48, 0) 100%
+  );
+}
+
+/* Right side — train interior with warm leather tones */
+.train-frame-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 4;
+  background: linear-gradient(270deg,
+    #2a1f15 0%,
+    #3d2e1f 30%,
+    #4a3825 50%,
+    #5a4530 65%,
+    rgba(90, 69, 48, 0.85) 80%,
+    rgba(90, 69, 48, 0) 100%
+  );
+}
+
+/* Window border — thick rounded rectangle inside the frame */
+.train-window-border {
+  position: absolute;
+  top: 42px;
+  left: 60px;
+  right: 60px;
+  bottom: 120px;
+  z-index: 5;
+  pointer-events: none;
+  border: 12px solid transparent;
+  border-radius: 24px;
+  box-shadow:
+    /* inner metallic border */
+    inset 0 0 0 2px rgba(255, 255, 255, 0.06),
+    /* thick dark window frame */
+    0 0 0 12px #3a3632,
+    /* metallic highlight on frame */
+    0 0 0 13px rgba(255, 255, 255, 0.08),
+    /* outer shadow */
+    0 0 0 14px rgba(0, 0, 0, 0.3),
+    /* deep shadow */
+    0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Metallic shine on the window border */
+.train-window-border::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+/* Seat silhouettes — bottom corners */
+.train-seat-left,
+.train-seat-right {
+  position: absolute;
+  bottom: 120px;
+  width: 160px;
+  height: 200px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.train-seat-left {
+  left: 0;
+  background: radial-gradient(
+    ellipse 100% 100% at 0% 100%,
+    #6b4423 0%,
+    #8b5e3c 20%,
+    #7a5030 40%,
+    rgba(107, 68, 35, 0.6) 60%,
+    rgba(107, 68, 35, 0) 100%
+  );
+  border-radius: 0 40% 0 0;
+}
+
+.train-seat-right {
+  right: 0;
+  background: radial-gradient(
+    ellipse 100% 100% at 100% 100%,
+    #6b4423 0%,
+    #8b5e3c 20%,
+    #7a5030 40%,
+    rgba(107, 68, 35, 0.6) 60%,
+    rgba(107, 68, 35, 0) 100%
+  );
+  border-radius: 40% 0 0 0;
+}
+
+/* Hero content — sits on top of everything */
+.train-window-hero .hero-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+/* Responsive adjustments for the train frame */
+@media (max-width: 768px) {
+  .train-frame-left,
+  .train-frame-right {
+    width: 30px;
+  }
+  .train-frame-bottom {
+    height: 80px;
+  }
+  .train-frame-top {
+    height: 30px;
+  }
+  .train-window-border {
+    top: 30px;
+    left: 20px;
+    right: 20px;
+    bottom: 80px;
+    border-radius: 16px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 0 0 8px #3a3632,
+      0 0 0 9px rgba(255, 255, 255, 0.08),
+      0 0 0 10px rgba(0, 0, 0, 0.3),
+      0 6px 24px rgba(0, 0, 0, 0.5);
+  }
+  .train-seat-left,
+  .train-seat-right {
+    width: 80px;
+    height: 120px;
+    bottom: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .train-frame-left,
+  .train-frame-right {
+    width: 15px;
+  }
+  .train-frame-bottom {
+    height: 60px;
+  }
+  .train-frame-top {
+    height: 24px;
+  }
+  .train-window-border {
+    top: 24px;
+    left: 10px;
+    right: 10px;
+    bottom: 60px;
+    border-radius: 12px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 0 0 6px #3a3632,
+      0 0 0 7px rgba(255, 255, 255, 0.06),
+      0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+  .train-seat-left,
+  .train-seat-right {
+    width: 50px;
+    height: 80px;
+    bottom: 60px;
+  }
+}
+
+/* ===== GLASSMORPHISM SYSTEM ===== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  background: rgba(11, 18, 32, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
 }
 
-/* ===== IMAGE PLACEHOLDERS (gradient art) ===== */
+.glass-card-hover {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card-hover:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(200, 169, 126, 0.25);
+  box-shadow: 0 20px 40px rgba(200, 169, 126, 0.06), 0 0 0 1px rgba(200, 169, 126, 0.1);
+  transform: translateY(-4px);
+}
+
+.glass-nav {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(10, 10, 10, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-nav-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+}
+.glass-input:focus {
+  border-color: rgba(200, 169, 126, 0.4);
+  box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.1);
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+}
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(200, 169, 126, 0.3);
+  box-shadow: 0 8px 24px rgba(200, 169, 126, 0.1);
+}
+
+/* ===== HERO EMAIL INPUT — Railroad-style ===== */
+.hero-email-container {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s ease;
+}
+.hero-email-container:focus-within {
+  border-color: rgba(200, 169, 126, 0.3);
+  box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.08);
+}
+
+.hero-email-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  padding: 0.875rem 1.5rem;
+  font-family: inherit;
+}
+.hero-email-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.hero-email-button {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a1410;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  margin: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+.hero-email-button:hover {
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: scale(1.02);
+}
+
+/* ===== VIDEO HERO SYSTEM (legacy, kept for subpages) ===== */
+.video-hero-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.video-hero-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.45) 0%,
+    rgba(10, 10, 10, 0.3) 30%,
+    rgba(10, 10, 10, 0.35) 60%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+}
+
+/* ===== IMAGE PLACEHOLDERS (warm gradients) ===== */
 .img-hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 30%, #1d4ed8 60%, #3b82f6 100%);
+  background: linear-gradient(135deg, #1a1510 0%, #2a2015 30%, #c8a97e 60%, #d4b896 100%);
 }
 .img-art-1 {
-  background: linear-gradient(160deg, #0d1117 0%, #1e293b 30%, #1e3a5f 50%, #334155 70%, #0f172a 100%);
+  background: linear-gradient(160deg, #0d0d0a 0%, #1a1510 30%, #2a2015 50%, #332a1f 70%, #0d0d0a 100%);
 }
 .img-art-2 {
-  background: linear-gradient(145deg, #1a1a1a 0%, #1e293b 40%, #1e3a5f 70%, #0f172a 100%);
+  background: linear-gradient(145deg, #1a1a14 0%, #1a1510 40%, #2a2015 70%, #0d0d0a 100%);
 }
 .img-art-3 {
-  background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 30%, #3b82f6 60%, #2563eb 100%);
+  background: linear-gradient(135deg, #d4b896 0%, #c8a97e 30%, #b8956a 60%, #a68b5b 100%);
 }
 .img-work-wildflow {
-  background: linear-gradient(135deg, #0f172a 0%, #164e63 30%, #0891b2 50%, #22d3ee 70%, #0e7490 100%);
+  background: linear-gradient(135deg, #0d0d0a 0%, #1a1510 30%, #c8a97e 50%, #d4b896 70%, #b8956a 100%);
 }
 .img-work-sparkle {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 30%, #3b82f6 50%, #60a5fa 70%, #1e40af 100%);
+  background: linear-gradient(135deg, #0d0d0a 0%, #1a1510 30%, #c8a97e 50%, #d4b896 70%, #a68b5b 100%);
 }
 
-/* ===== CARD HOVER EFFECTS ===== */
+/* ===== CARD HOVER EFFECTS (warm) ===== */
 .card-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
 }
 .card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.08);
+  box-shadow: 0 20px 40px rgba(200, 169, 126, 0.06);
+}
+
+/* ===== SECTION LABEL PILL ===== */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #c8a97e;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* ===== WARM GOLD ACCENT RING ===== */
+.warm-ring {
+  box-shadow: 0 0 0 2px rgba(200, 169, 126, 0.2);
+}
+
+/* ===== HEADING SERIF ===== */
+.heading-serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+/* ===== SECTION DIVIDER — warm gradient line ===== */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(200, 169, 126, 0.15) 20%,
+    rgba(200, 169, 126, 0.25) 50%,
+    rgba(200, 169, 126, 0.15) 80%,
+    transparent 100%
+  );
+}
+
+/* ===== WARM SECTION BACKGROUND ===== */
+.section-warm-bg {
+  background: linear-gradient(180deg,
+    #0a0a0a 0%,
+    #0d0b09 20%,
+    #100d0a 50%,
+    #0d0b09 80%,
+    #0a0a0a 100%
+  );
+}
+
+/* ===== CINEMATIC CTA SECTION ===== */
+.cta-cinematic-bg {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 40%,
+    rgba(200, 169, 126, 0.06) 0%,
+    rgba(200, 169, 126, 0.02) 40%,
+    transparent 70%
+  );
 }
 
 /* ===== SMOOTH SCROLL & SCROLLBAR ===== */
 html { scroll-behavior: smooth; }
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0B1220; }
-::-webkit-scrollbar-thumb { background: #1e2d44; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #2a3f5f; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(200, 169, 126, 0.3); }
+
+/* ===== SELECTION ===== */
+::selection {
+  background: rgba(200, 169, 126, 0.3);
+  color: #fff;
+}

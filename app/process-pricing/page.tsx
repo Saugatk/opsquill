@@ -114,7 +114,7 @@ const faqItems = [
   {
     id: 'ship-4-weeks',
     question: 'Can you really ship in 4 weeks?',
-    answer: 'Yes—if scope is locked in Sprint 0 and the MVP focuses on core flows.'
+    answer: 'Yes, if scope is locked in Sprint 0 and the MVP focuses on core flows.'
   },
   {
     id: 'design',
@@ -137,17 +137,17 @@ export default function ProcessPricingPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
-        <div className="absolute top-[10%] left-[30%] w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-[150px] animate-pulse-glow pointer-events-none" />
+      <section className="relative py-24 md:py-32 overflow-hidden">
+        <div className="absolute top-[10%] left-[30%] w-[500px] h-[500px] rounded-full bg-[#c8a97e]/8 blur-[150px] animate-warm-pulse pointer-events-none" />
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-          <div className="max-w-3xl">
-            <p className="text-blue-400 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <p className="section-label justify-center mb-6">
               How We Work
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-5 leading-[1.1]">
+            <h1 className="heading-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
               Process &amp; Pricing
             </h1>
-            <p className="text-white/50 text-lg max-w-prose">
+            <p className="text-white/50 text-lg max-w-prose mx-auto">
               Transparent engagement models and a structured process designed for predictable, high-quality delivery.
             </p>
           </div>
@@ -157,13 +157,13 @@ export default function ProcessPricingPage() {
       {/* Process Section */}
       <section className="py-12 md:py-16">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-16 text-center">Our Process</h2>
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-16 text-center" style={{ fontFamily: 'var(--font-playfair)' }}>Our Process</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((step) => (
-              <div key={step.step} className="relative">
+              <div key={step.step} className="glass-card-hover p-6">
                 <div className="flex flex-col items-center lg:items-start">
-                  <div className="h-12 w-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-lg mb-4">
+                  <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#c8a97e] to-[#d4b896] text-[#0a0a0a] flex items-center justify-center font-bold text-lg mb-4">
                     {step.step}
                   </div>
                   
@@ -173,7 +173,7 @@ export default function ProcessPricingPage() {
                     <ul className="space-y-2">
                       {step.details.map((detail, didx) => (
                         <li key={didx} className="text-sm text-white/40 flex items-start gap-2">
-                          <span className="text-blue-400 font-bold">•</span>
+                          <span className="text-[#c8a97e] font-bold">•</span>
                           {detail}
                         </li>
                       ))}
@@ -190,7 +190,7 @@ export default function ProcessPricingPage() {
       <section className="py-12 md:py-16 border-t border-white/[0.06]">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Pricing</h2>
+            <h2 className="heading-serif text-3xl md:text-4xl text-white mb-4" style={{ fontFamily: 'var(--font-playfair)' }}>Pricing</h2>
             <p className="text-white/50 text-lg">Transparent ranges and minimums</p>
           </div>
 
@@ -200,13 +200,13 @@ export default function ProcessPricingPage() {
                 key={idx}
                 className={`rounded-2xl border transition-all duration-300 card-hover ${
                   tier.highlighted
-                    ? 'border-blue-500/40 bg-blue-500/5 shadow-lg shadow-blue-500/5'
-                    : 'border-white/[0.05] bg-[#131c2e]'
+                    ? 'border-[#c8a97e]/40 bg-[#c8a97e]/5 shadow-lg shadow-[#c8a97e]/5 backdrop-blur-xl'
+                    : 'glass-card'
                 }`}
               >
                 <div className="p-6 lg:p-8">
                   {tier.highlighted && (
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-full mb-4 inline-block">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#c8a97e] bg-[#c8a97e]/10 px-2.5 py-1 rounded-full mb-4 inline-block">
                       Most Popular
                     </span>
                   )}
@@ -220,7 +220,7 @@ export default function ProcessPricingPage() {
                   <ul className="space-y-3 mb-6">
                     {tier.features.map((feature, fidx) => (
                       <li key={fidx} className="flex items-start gap-3">
-                        <Check className="h-4 w-4 text-blue-400 flex-shrink-0 mt-0.5" />
+                        <Check className="h-4 w-4 text-[#c8a97e] flex-shrink-0 mt-0.5" />
                         <span className="text-white/60 text-sm">{feature}</span>
                       </li>
                     ))}
@@ -239,7 +239,7 @@ export default function ProcessPricingPage() {
       {/* FAQ Section */}
       <section className="py-12 md:py-16 border-t border-white/[0.06]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-12 text-center">Frequently Asked Questions</h2>
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-12 text-center" style={{ fontFamily: 'var(--font-playfair)' }}>Frequently Asked Questions</h2>
           
           <FAQAccordion items={faqItems} />
         </div>
@@ -248,13 +248,13 @@ export default function ProcessPricingPage() {
       {/* CTA Section */}
       <section className="py-16 md:py-20 border-t border-white/[0.06]">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Ready to start?</h2>
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>Ready to start?</h2>
           <p className="text-white/50 text-lg mb-10 max-w-2xl mx-auto">
             Tell us what you&apos;re building. We&apos;ll reply within 24 hours with next steps.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-3 bg-blue-500 text-white px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-blue-600 transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]"
+            className="inline-flex items-center gap-3 glass-button px-8 py-3.5 text-[#c8a97e] font-semibold text-sm hover:text-white"
           >
             Start Sprint 0 <ArrowRight className="w-5 h-5" />
           </Link>

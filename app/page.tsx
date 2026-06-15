@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Crosshair, Shield, Zap, Wrench } from 'lucide-react'
+import { ArrowRight, Crosshair, Shield, Zap, Wrench } from 'lucide-react'
 import { ProjectModal } from '@/components/project-modal'
 import { WorkCard } from '@/components/work-card'
 import { TeamCard } from '@/components/team-card'
@@ -44,29 +44,21 @@ const whyUsItems = [
     icon: Crosshair,
     title: 'Clarity First',
     text: 'Sprint 0 locks scope to prevent delivery drift. No ambiguity, no surprises.',
-    gradient: 'from-blue-500 to-indigo-600',
-    ring: 'ring-blue-500/20',
   },
   {
     icon: Shield,
     title: 'Founder-Led Engineering',
     text: 'Architecture, quality, and technical direction are never delegated to juniors.',
-    gradient: 'from-blue-400 to-blue-600',
-    ring: 'ring-blue-500/20',
   },
   {
     icon: Zap,
     title: 'Fast Delivery Rhythm',
     text: 'Weekly demos and structured updates ensure continuous, visible progress.',
-    gradient: 'from-cyan-400 to-blue-600',
-    ring: 'ring-cyan-500/20',
   },
   {
     icon: Wrench,
     title: 'Built for Startups',
     text: 'Practical UX, rapid iteration, and real-world trade-offs optimized for speed.',
-    gradient: 'from-sky-400 to-blue-600',
-    ring: 'ring-sky-500/20',
   },
 ]
 
@@ -81,162 +73,197 @@ export default function HomePage() {
 
   return (
     <div className="overflow-hidden">
-      {/* ==================== HERO SECTION ==================== */}
-      <section className="relative min-h-screen flex items-center pt-24 pb-16">
-        {/* Bokeh / Glow Effects */}
-        <div className="absolute top-[5%] left-[10%] w-[500px] h-[500px] rounded-full bg-blue-600/20 blur-[150px] animate-pulse-glow pointer-events-none" />
-        <div className="absolute top-[25%] right-[5%] w-[400px] h-[400px] rounded-full bg-blue-500/15 blur-[130px] animate-pulse-glow pointer-events-none" style={{ animationDelay: '1.5s' }} />
-        <div className="absolute bottom-[15%] left-[45%] w-[300px] h-[300px] rounded-full bg-cyan-400/8 blur-[100px] pointer-events-none" />
+      {/* ==================== HERO SECTION — Train Window Frame ==================== */}
+      <section className="train-window-hero">
+        {/* Background Video — the "landscape outside the window" */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="video-bg"
+        >
+          <source src="/images/peace.mp4" type="video/mp4" />
+        </video>
 
-        <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className="animate-fade-in-up">
-              <h1 className="text-5xl md:text-6xl lg:text-[5.2rem] font-bold leading-[1.06] mb-8 tracking-tight">
+        {/* Subtle tint so text is readable */}
+        <div className="video-tint" />
+
+        {/* Train Window Frame Elements */}
+        <div className="train-window-frame">
+          <div className="train-frame-top" />
+          <div className="train-frame-bottom" />
+          <div className="train-frame-left" />
+          <div className="train-frame-right" />
+          <div className="train-window-border" />
+          <div className="train-seat-left" />
+          <div className="train-seat-right" />
+        </div>
+
+        {/* Hero Content — Centered on top of the window view */}
+        <div className="hero-content">
+          <div className="max-w-3xl mx-auto flex flex-col items-center">
+            {/* Badge */}
+            <div className="animate-fade-in-up opacity-0" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
+              <div className="glass-nav-pill px-5 py-2 mb-8 inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#c8a97e] animate-warm-pulse" />
+                <span className="text-white/70 text-xs font-medium tracking-wide">27+ Projects Shipped</span>
+              </div>
+            </div>
+
+            {/* Main Heading — Large serif, like Railroad.ai reference */}
+            <div className="animate-fade-in-up opacity-0" style={{ animationDelay: '400ms', animationFillMode: 'forwards' }}>
+              <h1
+                className="heading-serif text-5xl md:text-6xl lg:text-[5.5rem] text-white mb-8"
+                style={{ fontFamily: 'var(--font-playfair)' }}
+              >
                 Ship your MVP<br />
-                in 4 weeks—<br />
+                in 4 weeks<br />
                 without chaos.
               </h1>
-              <p className="text-white/40 max-w-prose mb-10 text-[13px] leading-relaxed">
+            </div>
+
+            {/* Subtitle */}
+            <div className="animate-fade-in-up opacity-0" style={{ animationDelay: '600ms', animationFillMode: 'forwards' }}>
+              <p className="text-white/60 max-w-xl mb-10 text-sm md:text-base leading-relaxed">
                 Opsquill is a product-focused software studio building React/Node
                 web apps for startups. We run a structured process from scope lock →
                 design → build → launch, then support continuous iteration on a
                 monthly engagement.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  href="/contact"
-                  className="bg-blue-500 text-white px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-blue-600 transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]"
-                >
-                  Start Sprint 0
-                </Link>
-                <Link
-                  href="/work"
-                  className="border border-white/20 text-white px-8 py-3.5 rounded-full font-medium text-sm hover:bg-white/5 transition-all duration-300 flex items-center gap-3"
-                >
-                  View our work <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
             </div>
 
-            {/* Right - Hero Visual */}
-            <div className="relative flex justify-center lg:justify-end">
-              {/* Rotating circular text badge */}
-              <div className="absolute -top-2 right-4 lg:right-8 w-[110px] h-[110px] z-20">
-                <div className="animate-spin-slow w-full h-full">
-                  <svg viewBox="0 0 120 120" className="w-full h-full">
-                    <defs>
-                      <path id="circlePath" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" fill="none" />
-                    </defs>
-                    <text fill="white" fontSize="9" fontWeight="500" letterSpacing="3">
-                      <textPath href="#circlePath">
-                        BUILD • SHIP • OPERATE • ITERATE •{' '}
-                      </textPath>
-                    </text>
-                  </svg>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center">
-                    <ArrowUpRight className="w-4 h-4 text-[#0B1220]" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Decorative blue dots */}
-              <div className="absolute top-20 right-10 w-5 h-5 rounded-full bg-blue-400 animate-float z-10" />
-              <div className="absolute bottom-36 -left-4 w-8 h-8 rounded-full bg-blue-500/60 animate-float-delayed z-10" />
-              <div className="absolute top-[55%] -left-12 w-3 h-3 rounded-full bg-cyan-400/50 animate-float z-10" style={{ animationDelay: '3s' }} />
-
-              {/* Hero Image */}
-              <div className="relative w-full max-w-[460px]">
-                <div className="w-full aspect-[4/5] rounded-3xl img-hero" />
-                <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#0B1220] to-transparent rounded-b-3xl" />
-              </div>
+            {/* CTA Buttons */}
+            <div className="animate-fade-in-up opacity-0 flex flex-wrap justify-center gap-4" style={{ animationDelay: '800ms', animationFillMode: 'forwards' }}>
+              <Link
+                href="/contact"
+                className="hero-email-button px-8 py-3.5 text-sm no-underline inline-flex items-center gap-2"
+                style={{ margin: 0 }}
+              >
+                Get Started <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/work"
+                className="border border-white/20 text-white/80 px-8 py-3.5 rounded-full font-medium text-sm hover:bg-white/5 hover:text-white transition-all duration-300 flex items-center gap-3"
+              >
+                Learn More <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ==================== TRUST LINE SECTION ==================== */}
-      <section className="py-5 border-t border-b border-white/[0.07]">
+      {/* ==================== STATS BAR SECTION ==================== */}
+      <section className="py-10 relative">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 text-center">
-            <p className="text-[13px] text-white/40">
-              <span className="text-white/60 font-medium">Markets:</span> North America, Europe, UAE &amp; Kuwait
-            </p>
-            <div className="w-px h-6 bg-white/10 hidden md:block" />
-            <p className="text-[13px] text-white/40">
-              <span className="text-white/60 font-medium">Payments:</span> Payoneer / Bank Transfer
-            </p>
+          <div className="glass-card px-8 py-6">
+            <div className="flex flex-wrap items-center justify-between gap-8">
+              {/* Stats */}
+              <div className="flex flex-wrap items-center gap-8 md:gap-14">
+                {[
+                  { label: 'Projects', value: '27+' },
+                  { label: 'Clients', value: '25+' },
+                  { label: 'Team', value: '12+' },
+                ].map((stat, idx) => (
+                  <div key={stat.label} className="flex items-center gap-3">
+                    {idx > 0 && <div className="w-px h-12 bg-white/10 hidden md:block" />}
+                    <div>
+                      <div className="text-3xl md:text-4xl font-bold text-white">{stat.value}</div>
+                      <div className="text-xs text-white/40 uppercase tracking-wider">{stat.label}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Right - Info Card */}
+              <div className="flex items-center gap-4 glass-card px-5 py-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#c8a97e]/15 flex items-center justify-center">
+                    <Zap className="w-4 h-4 text-[#c8a97e]" />
+                  </div>
+                  <span className="text-sm font-semibold text-white">Sprint 0</span>
+                </div>
+                <div className="flex -space-x-2">
+                  {teamMembers.slice(0, 4).map((m, i) => (
+                    <div key={i} className="w-8 h-8 rounded-full border-2 border-[#0a0a0a] overflow-hidden">
+                      <img src={m.imageUrl} alt={m.name} className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* ===== Warm gradient divider ===== */}
+      <div className="section-divider max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16" />
 
       {/* ==================== WHAT WE DO SECTION ==================== */}
-      <section className="py-16 md:py-20">
+      <section className="py-16 md:py-24">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Left - Image Gallery */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="pt-6">
-                <div className="rounded-2xl overflow-hidden aspect-[3/4] img-art-1" />
-              </div>
-              <div>
-                <div className="rounded-2xl overflow-hidden aspect-[3/4] img-art-2" />
-              </div>
-              <div className="pt-3">
-                <div className="rounded-2xl overflow-hidden aspect-[3/4] img-art-3" />
-              </div>
-            </div>
-
-            {/* Right - Content */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            {/* Left - Content */}
             <div>
-              <p className="text-blue-400 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">
+              <p className="section-label mb-4">
                 What We Do
               </p>
-              <h2 className="text-4xl md:text-[3.2rem] font-bold leading-[1.1] mb-8">
+              <h2 className="heading-serif text-4xl md:text-[3.2rem] text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
                 Full-stack<br />
                 product<br />
                 execution.
               </h2>
+              <p className="text-white/40 text-[13px] leading-relaxed max-w-prose mb-8">
+                We handle every aspect of product development, from design through deployment. Our structured process ensures quality at every stage.
+              </p>
 
-              <div className="space-y-4">
-                {[
-                  {
-                    title: 'MVP Builds (4 weeks)',
-                    text: 'Launch a clean, usable MVP with strong foundations—designed, built, tested, and deployed.',
-                  },
-                  {
-                    title: 'Monthly Product Iteration',
-                    text: 'Continuous feature delivery, improvements, and maintenance for startups with an active roadmap.',
-                  },
-                  {
-                    title: 'Internal Systems & Dashboards',
-                    text: 'Admin panels, workflow tools, and business systems that replace spreadsheets and manual operations.',
-                  },
-                ].map((item) => (
-                  <div key={item.title} className="bg-[#131c2e] rounded-2xl p-5 border border-white/[0.05] hover:border-blue-500/20 transition-all duration-300 card-hover">
-                    <h3 className="font-bold text-white text-sm mb-1.5">{item.title}</h3>
-                    <p className="text-white/40 text-[13px] leading-relaxed max-w-prose">{item.text}</p>
-                  </div>
-                ))}
-              </div>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 text-[#c8a97e] text-sm font-semibold group"
+              >
+                See all <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* Right - Service Cards */}
+            <div className="space-y-4">
+              {[
+                {
+                  title: 'MVP Builds (4 weeks)',
+                  text: 'Launch a clean, usable MVP with strong foundations. Designed, built, tested, and deployed.',
+                },
+                {
+                  title: 'Monthly Product Iteration',
+                  text: 'Continuous feature delivery, improvements, and maintenance for startups with an active roadmap.',
+                },
+                {
+                  title: 'Internal Systems & Dashboards',
+                  text: 'Admin panels, workflow tools, and business systems that replace spreadsheets and manual operations.',
+                },
+              ].map((item) => (
+                <div key={item.title} className="glass-card-hover p-5">
+                  <h3 className="font-bold text-white text-sm mb-1.5">{item.title}</h3>
+                  <p className="text-white/40 text-[13px] leading-relaxed max-w-prose">{item.text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
+      {/* ===== Warm gradient divider ===== */}
+      <div className="section-divider max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16" />
+
       {/* ==================== WHY OPSQUILL SECTION ==================== */}
-      <section className="py-16 md:py-20 relative">
-        <div className="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-[#0B1220] via-[#091018] to-[#0B1220] pointer-events-none" />
+      <section className="py-16 md:py-24 relative section-warm-bg">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-16 items-start">
             {/* Left - Content */}
             <div>
-              <p className="text-blue-400 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">
+              <p className="section-label mb-4">
                 Why Us
               </p>
-              <h2 className="text-4xl md:text-[3.2rem] font-bold leading-[1.1] mb-6">
+              <h2 className="heading-serif text-4xl md:text-[3.2rem] text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
                 Why teams<br />
                 choose<br />
                 Opsquill.
@@ -246,19 +273,17 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Right - Bullet Cards (Icons replacing emojis) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {/* Right - Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {whyUsItems.map((item) => {
                 const Icon = item.icon
                 return (
-                  <div key={item.title} className="bg-[#131c2e] rounded-2xl p-5 border border-white/[0.06] hover:border-blue-500/20 transition-all duration-300 group card-hover">
-                    <div className="flex flex-col items-center text-center mb-4">
-                      <div className={`w-14 h-14 rounded-full bg-gradient-to-br ${item.gradient} mb-2.5 flex items-center justify-center ring-2 ${item.ring}`}>
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <h3 className="font-bold text-white text-sm">{item.title}</h3>
+                  <div key={item.title} className="glass-card-hover p-6 text-center">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#c8a97e] to-[#d4b896] mx-auto mb-4 flex items-center justify-center ring-2 ring-[#c8a97e]/20">
+                      <Icon className="w-7 h-7 text-[#0a0a0a]" />
                     </div>
-                    <p className="text-white/40 text-[12px] leading-relaxed text-center">{item.text}</p>
+                    <h3 className="font-bold text-white text-sm mb-2">{item.title}</h3>
+                    <p className="text-white/40 text-[12px] leading-relaxed">{item.text}</p>
                   </div>
                 )
               })}
@@ -267,52 +292,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== HOW IT WORKS SECTION ==================== */}
-      <section className="py-12 border-t border-b border-white/[0.06]">
-        <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
-          <p className="text-blue-400 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4 text-center">
-            Process
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">How it works</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-            {[
-              { step: '01', icon: '◆', name: 'Sprint 0 (3–5 days)', sub: 'Scope lock + UX flow + delivery plan' },
-              { step: '02', icon: '⬡', name: 'Design', sub: 'UI screens in Figma (fast, practical)' },
-              { step: '03', icon: '◈', name: 'Build (4 weeks)', sub: 'React/Node development with weekly demos' },
-              { step: '04', icon: '◎', name: 'Launch + Iterate', sub: 'Monthly support & roadmap execution' },
-            ].map((item) => (
-              <div
-                key={item.name}
-                className="flex items-start gap-3 text-white/40 hover:text-white/70 transition-colors p-4 rounded-xl hover:bg-white/[0.02]"
-              >
-                <span className="text-lg text-blue-400 mt-0.5">{item.icon}</span>
-                <div className="flex flex-col leading-tight">
-                  <span className="text-[9px] uppercase tracking-wider text-white/30">{item.step}</span>
-                  <span className="text-xs font-bold tracking-wider text-white/70">{item.name}</span>
-                  <span className="text-[11px] text-white/30 mt-0.5">{item.sub}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link
-              href="/process-pricing"
-              className="inline-flex items-center gap-3 text-white text-sm font-semibold group"
-            >
-              See Process &amp; Pricing{' '}
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ===== Warm gradient divider ===== */}
+      <div className="section-divider max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16" />
 
       {/* ==================== FEATURED WORK SECTION ==================== */}
       <section className="py-16 md:py-20">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
-          <p className="text-blue-400 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">
+          <p className="section-label mb-4">
             Featured Work
           </p>
-          <h2 className="text-4xl md:text-[3.2rem] font-bold leading-[1.1] mb-12">
+          <h2 className="heading-serif text-4xl md:text-[3.2rem] text-white mb-12" style={{ fontFamily: 'var(--font-playfair)' }}>
             Selected projects.
           </h2>
 
@@ -328,7 +317,7 @@ export default function HomePage() {
 
           <Link
             href="/work"
-            className="inline-flex items-center gap-3 text-white text-sm font-semibold group"
+            className="inline-flex items-center gap-3 text-[#c8a97e] text-sm font-semibold group"
           >
             View all work{' '}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -336,10 +325,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ===== Warm gradient divider ===== */}
+      <div className="section-divider max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16" />
+
       {/* ==================== MORE SYSTEMS SECTION ==================== */}
-      <section className="py-14 border-t border-white/[0.06]">
+      <section className="py-14">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
-          <h2 className="text-2xl md:text-3xl font-bold mb-8">More systems we&apos;ve built</h2>
+          <h2 className="heading-serif text-2xl md:text-3xl text-white mb-8" style={{ fontFamily: 'var(--font-playfair)' }}>More systems we&apos;ve built</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {internalProjects.map((project) => (
               <WorkCard
@@ -352,14 +344,54 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ===== Warm gradient divider ===== */}
+      <div className="section-divider max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16" />
+
+      {/* ==================== PROCESS BAR SECTION ==================== */}
+      <section className="py-14">
+        <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16 lg:gap-20">
+            {[
+              { step: '01', icon: '◆', name: 'Sprint 0 (3-5 days)', sub: 'Scope lock + UX flow + plan' },
+              { step: '02', icon: '⬡', name: 'Design', sub: 'UI screens in Figma' },
+              { step: '03', icon: '◈', name: 'Build (4 weeks)', sub: 'React/Node + weekly demos' },
+              { step: '04', icon: '◎', name: 'Launch + Iterate', sub: 'Monthly support & roadmap' },
+            ].map((item) => (
+              <div
+                key={item.name}
+                className="flex items-center gap-3 text-white/50 hover:text-white/80 transition-colors group"
+              >
+                <span className="text-xl text-[#c8a97e] group-hover:scale-110 transition-transform">{item.icon}</span>
+                <div className="flex flex-col leading-tight">
+                  <span className="text-[10px] uppercase tracking-wider text-white/30">{item.step}</span>
+                  <span className="text-xs font-bold tracking-wider text-white/70">{item.name}</span>
+                  <span className="text-[11px] text-white/30 mt-0.5">{item.sub}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Link
+              href="/process-pricing"
+              className="inline-flex items-center gap-3 text-[#c8a97e] text-sm font-semibold group"
+            >
+              See Process &amp; Pricing{' '}
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Warm gradient divider ===== */}
+      <div className="section-divider max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16" />
+
       {/* ==================== TEAM SECTION ==================== */}
-      <section className="py-16 md:py-20 relative">
-        <div className="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-[#0B1220] via-[#091018] to-[#0B1220] pointer-events-none" />
+      <section className="py-16 md:py-20 relative section-warm-bg">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-          <p className="text-blue-400 text-[11px] font-semibold uppercase tracking-[0.2em] mb-4 text-center">
+          <p className="section-label mb-4 justify-center text-center">
             Team
           </p>
-          <h2 className="text-4xl md:text-[3.2rem] font-bold leading-[1.1] mb-12 text-center">
+          <h2 className="heading-serif text-4xl md:text-[3.2rem] text-white mb-12 text-center" style={{ fontFamily: 'var(--font-playfair)' }}>
             The Opsquill team
           </h2>
 
@@ -373,19 +405,21 @@ export default function HomePage() {
       </section>
 
       {/* ==================== FINAL CTA SECTION ==================== */}
-      <section className="py-20 md:py-24">
-        <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-[1.12] mb-6">
+      <section className="py-20 md:py-28 relative overflow-hidden cta-cinematic-bg">
+        {/* Subtle warm glow */}
+        <div className="absolute top-[20%] left-[30%] w-[500px] h-[500px] rounded-full bg-[#c8a97e]/5 blur-[180px] pointer-events-none" />
+        <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="heading-serif text-4xl md:text-5xl lg:text-[3.5rem] text-white mb-8" style={{ fontFamily: 'var(--font-playfair)' }}>
               Want speed without<br />
               sacrificing structure?
             </h2>
             <p className="text-white/40 text-sm leading-relaxed mb-10 max-w-prose mx-auto">
-              Start with Sprint 0. In 3–5 days you&apos;ll have a locked scope, clear plan, and UI direction—then we execute fast.
+              Start with Sprint 0. In 3 to 5 days you&apos;ll have a locked scope, clear plan, and UI direction, then we execute fast.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 bg-blue-500 text-white px-10 py-4 rounded-full font-semibold text-sm hover:bg-blue-600 transition-all duration-300 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)]"
+              className="inline-flex items-center gap-3 glass-button px-10 py-4 text-[#c8a97e] font-semibold text-sm hover:text-white"
             >
               Start Sprint 0 <ArrowRight className="w-4 h-4" />
             </Link>
