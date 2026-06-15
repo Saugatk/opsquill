@@ -18,8 +18,9 @@ const playfairDisplay = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Opsquill | Product-Focused Software Studio',
-  description: 'Ship your MVP in 4 weeks without chaos. Opsquill is a product-focused software studio building React/Node web apps for startups with a structured process from scope lock to launch.',
+  title: 'Opsquill | Web, 3D Walkthrough & AR Experience Studio',
+  description:
+    'We design high-impact websites, interactive 3D room walkthroughs, and AR-ready food and product visualizations. Opsquill helps brands turn spaces and products into immersive digital experiences.',
   icons: {
     icon: [
       {
