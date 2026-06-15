@@ -12,7 +12,7 @@ export default function ContactPage() {
     email: '',
     company: '',
     message: '',
-    stage: '',
+    service: '',
     timeline: '',
     budget: '',
     link: '',
@@ -35,7 +35,7 @@ export default function ContactPage() {
 
   return (
     <div>
-      {/* Hero Section */}
+      {/* ==================== HERO SECTION ==================== */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute top-[10%] right-[10%] w-[400px] h-[400px] rounded-full bg-[#c8a97e]/8 blur-[150px] animate-warm-pulse pointer-events-none" />
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
@@ -44,16 +44,16 @@ export default function ContactPage() {
               Get Started
             </p>
             <h1 className="heading-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-              Start Sprint 0
+              Start a Project
             </h1>
             <p className="text-white/50 text-lg max-w-prose mx-auto">
-              Tell us what you&apos;re building. We&apos;ll reply within 24 hours.
+              Tell us about your space or product. We&apos;ll reply within 24 hours to discuss how we can make it immersive.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* ==================== CONTACT SECTION ==================== */}
       <section className="py-12 md:py-16">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -92,7 +92,7 @@ export default function ContactPage() {
                 <div className="glass-card p-6">
                   <h4 className="font-bold text-white mb-3">Response Time</h4>
                   <p className="text-white/50 text-sm max-w-prose">
-                    We typically respond within 24 hours with next steps (usually a short discovery call or Sprint 0 start).
+                    We typically respond within 24 hours to schedule a discovery call and provide a custom project quote.
                   </p>
                 </div>
               </div>
@@ -103,9 +103,9 @@ export default function ContactPage() {
               {submitted ? (
                 <div className="glass-card p-12 text-center border-[#c8a97e]/20">
                   <div className="text-4xl mb-4">✓</div>
-                  <h3 className="text-2xl font-bold text-[#c8a97e] mb-2">Thanks, received!</h3>
+                  <h3 className="text-2xl font-bold text-[#c8a97e] mb-2">Message Received!</h3>
                   <p className="text-white/60 max-w-prose mx-auto">
-                    We&apos;ll reply within 24 hours with next steps (usually a short discovery call or Sprint 0 start).
+                    Thank you for reaching out. We&apos;ll review your details and get back to you within 24 hours to discuss your project.
                   </p>
                 </div>
               ) : (
@@ -138,14 +138,14 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={handleChange}
                         className="w-full bg-white/[0.04] border-white/[0.08] focus:border-[#c8a97e]/50 focus:ring-[#c8a97e]/20"
-                        placeholder="you@company.com"
+                        placeholder="you@brand.com"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label htmlFor="company" className="block text-sm font-medium text-white mb-2">
-                      Company / Startup name
+                      Business / Brand Name
                     </label>
                     <Input
                       id="company"
@@ -154,13 +154,13 @@ export default function ContactPage() {
                       value={formData.company}
                       onChange={handleChange}
                       className="w-full bg-white/[0.04] border-white/[0.08] focus:border-[#c8a97e]/50 focus:ring-[#c8a97e]/20"
-                      placeholder="Your company or startup"
+                      placeholder="Your company or venue name"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-white mb-2">
-                      What are you building? *
+                      Describe your vision *
                     </label>
                     <Textarea
                       id="message"
@@ -169,27 +169,28 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={handleChange}
                       className="w-full bg-white/[0.04] border-white/[0.08] focus:border-[#c8a97e]/50 focus:ring-[#c8a97e]/20"
-                      placeholder="Describe your project, goals, and what you need help with..."
+                      placeholder="Tell us about your space, the goals for the experience, and what you need..."
                       rows={5}
                     />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
-                      <label htmlFor="stage" className="block text-sm font-medium text-white mb-2">
-                        Current stage
+                      <label htmlFor="service" className="block text-sm font-medium text-white mb-2">
+                        Service of Interest
                       </label>
                       <select
-                        id="stage"
-                        name="stage"
-                        value={formData.stage}
+                        id="service"
+                        name="service"
+                        value={formData.service}
                         onChange={handleChange}
                         className="w-full px-3 py-2 border border-white/[0.08] rounded-md bg-white/[0.04] text-white text-sm focus:border-[#c8a97e]/50 focus:ring-[#c8a97e]/20 focus:outline-none"
                       >
                         <option value="">Select...</option>
-                        <option value="idea">Idea</option>
-                        <option value="mvp">MVP</option>
-                        <option value="live">Live product</option>
+                        <option value="website">Engaging Website</option>
+                        <option value="3d">3D Walkthrough</option>
+                        <option value="ar">AR Product View</option>
+                        <option value="bundle">Full Immersive Bundle</option>
                       </select>
                     </div>
 
@@ -206,14 +207,14 @@ export default function ContactPage() {
                       >
                         <option value="">Select...</option>
                         <option value="asap">ASAP</option>
-                        <option value="2-4-weeks">2–4 weeks</option>
-                        <option value="1-2-months">1–2 months</option>
+                        <option value="1-month">Within 1 month</option>
+                        <option value="2-3-months">2–3 months</option>
                       </select>
                     </div>
 
                     <div>
                       <label htmlFor="budget" className="block text-sm font-medium text-white mb-2">
-                        Budget range
+                        Estimated Budget
                       </label>
                       <select
                         id="budget"
@@ -224,15 +225,15 @@ export default function ContactPage() {
                       >
                         <option value="">Select...</option>
                         <option value="5k-10k">$5k–$10k</option>
-                        <option value="10k-25k">$10k–$25k</option>
-                        <option value="25k+">$25k+</option>
+                        <option value="10k-20k">$10k–$20k</option>
+                        <option value="20k+">$20k+</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
                     <label htmlFor="link" className="block text-sm font-medium text-white mb-2">
-                      Link (optional)
+                      Current Website / Reference Link (optional)
                     </label>
                     <Input
                       id="link"
@@ -246,7 +247,7 @@ export default function ContactPage() {
                   </div>
 
                   <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-[#c8a97e] to-[#d4b896] hover:from-[#b8956a] hover:to-[#c8a97e] text-[#0a0a0a] font-semibold">
-                    Send message
+                    Send Request
                   </Button>
                 </form>
               )}

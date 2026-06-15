@@ -61,7 +61,7 @@ export default function Header() {
               href="/contact"
               className="border border-white/20 text-white px-7 py-2.5 rounded-full text-sm font-semibold hover:bg-white/5 hover:border-[#c8a97e]/40 transition-all duration-300"
             >
-              Start Sprint 0
+              Start Project
             </Link>
           </div>
 
@@ -99,7 +99,7 @@ export default function Header() {
                   className="border border-[#c8a97e]/40 text-[#c8a97e] px-8 py-3 rounded-full text-lg font-semibold hover:bg-[#c8a97e]/10 transition-all duration-300"
                   onClick={() => setIsOpen(false)}
                 >
-                  Start Sprint 0
+                  Start Project
                 </Link>
               </li>
             </ul>

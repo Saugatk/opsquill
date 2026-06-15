@@ -3,11 +3,11 @@ import Link from 'next/link'
 import { ArrowRight, Check, X } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Services | Opsquill | Product-Focused Software Studio',
-  description: 'Sprint 0 discovery, MVP builds, monthly product iteration, and internal systems & dashboards. Opsquill helps startups build and evolve web products with clarity, speed, and predictable progress.',
+  title: 'Services | Opsquill | Immersive Web & 3D Studio',
+  description: 'Premium websites, interactive 3D walkthroughs, and AR product views. Opsquill creates immersive digital experiences for hospitality, real estate, and luxury brands.',
   openGraph: {
     title: 'Services | Opsquill',
-    description: 'Sprint 0 discovery, MVP builds, monthly product iteration, and internal tools for startups.',
+    description: 'Engaging websites, 3D walkthroughs, and AR product views for experience-based businesses.',
     type: 'website',
   },
 }
@@ -26,72 +26,96 @@ interface Service {
 
 const services: Service[] = [
   {
-    id: 'sprint0',
-    title: 'Sprint 0 (Discovery & Scope Lock) — 3\u20135 days',
-    description: 'A short paid sprint to remove ambiguity before development starts. We turn ideas and conversations into a clear plan your product can be built from.',
+    id: 'websites',
+    title: 'Engaging Websites',
+    description: 'Modern, responsive, and visually strong websites designed to convert visitors into guests and customers.',
     sections: [
       {
         label: 'Deliverables',
         items: [
-          'Feature priorities + scope boundaries (what\u2019s in / what\u2019s out)',
-          'User flows + key screens direction (Figma wireframes or early UI)',
-          'Technical approach + milestone plan',
-          'Delivery timeline and a clean backlog to execute',
+          'Custom UI/UX design tailored to your brand',
+          'Mobile-first, fully responsive development',
+          'Conversion-focused layouts & clear CTAs',
+          'Performance optimization for fast loading',
+          'SEO-ready architecture',
         ],
       },
       {
         label: 'Best for',
         items: [
-          'Founders who want a fixed scope before committing to the full build',
-          'Teams who\u2019ve had delays due to unclear requirements',
+          'Hotels, Resorts & Boutique Stays',
+          'Restaurants, Cafés & Fine Dining',
+          'Travel Brands & Experience Agencies',
+          'Luxury Product Businesses',
         ],
       },
     ],
   },
   {
-    id: 'mvp',
-    title: 'MVP Build (4 weeks)',
-    description: 'Launch a high-quality web MVP with strong foundations. Sprint 0 scope lock is required so the build stays focused and fast.',
+    id: 'immersive-3d',
+    title: '3D Immersive Walkthroughs',
+    description: 'High-fidelity interactive spaces that allow your customers to explore your property or venue from anywhere in the world.',
+    sections: [
+      {
+        label: 'Technology',
+        items: [
+          'Gaussian Splatting & SuperSplat experiences',
+          'Optimized Mesh-based 3D environments',
+          'Interactive web-based navigation',
+          'High-resolution room & space captures',
+          'Cross-device compatibility',
+        ],
+      },
+      {
+        label: 'Best for',
+        items: [
+          'Real Estate & Luxury Villas',
+          'Hotel Rooms & Suite Showcases',
+          'Commercial Spaces & Showrooms',
+          'Interior Design Portfolios',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ar-views',
+    title: 'AR Product & Food Views',
+    description: 'Bridge the gap between digital and physical by letting customers visualize products or menu items in their own real space.',
     sections: [
       {
         label: 'Included',
         items: [
-          'UI/UX design in Figma',
-          'React frontend + Node backend',
-          'Authentication, roles, dashboards (as needed)',
-          'QA, staging, and production deployment',
-          'Basic documentation + handover',
+          'AR-ready 3D model creation',
+          'WebAR integration (no app download required)',
+          'Interactive 360° product rotations',
+          'Scale-accurate product visualization',
+          'Optimized assets for mobile browsers',
+        ],
+      },
+      {
+        label: 'Best for',
+        items: [
+          'Restaurants (Interactive AR Menus)',
+          'Furniture & Home Decor Brands',
+          'Consumer Electronics & Physical Products',
+          'Jewelry & Luxury Goods',
         ],
       },
     ],
   },
   {
-    id: 'iteration',
-    title: 'Managed Monthly Product Iteration',
-    description: 'Ongoing development for startups with an active roadmap. We plan, ship, and maintain consistently\u2014without you needing to hire an in-house team.',
+    id: 'full-experience',
+    title: 'Full Immersive Package',
+    description: 'A complete digital transformation combining a premium website with integrated 3D and AR assets for a seamless user journey.',
     sections: [
       {
-        label: 'Included',
+        label: 'The Bundle',
         items: [
-          'Sprint planning + weekly delivery rhythm',
-          'Feature development and improvements',
-          'Bug fixes, maintenance, and performance work',
-          'Weekly demos + structured updates',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'internal',
-    title: 'Internal Tools & Dashboards',
-    description: 'Admin panels, workflow tools, and internal systems that replace spreadsheets and manual operations.',
-    sections: [
-      {
-        label: 'Examples',
-        items: [
-          'Admin portals and operations dashboards',
-          'Workflow tools (approvals, tracking, reporting)',
-          'Workforce/staff systems and internal reporting views',
+          'High-end brand website',
+          'Integrated 3D property walkthroughs',
+          'AR product/food catalog',
+          'Unified visual identity & art direction',
+          'End-to-end deployment & optimization',
         ],
       },
     ],
@@ -99,10 +123,10 @@ const services: Service[] = [
 ]
 
 const notAFit = [
-  'You want the cheapest option',
-  'You want a one-day quick website with no process',
-  'You need heavy compliance work (SOC2/HIPAA) immediately',
-  'You want unlimited work for a fixed low monthly fee',
+  'You are looking for the cheapest template-based option',
+  'You need complex SaaS or internal software development',
+  'You want a project with no creative direction or process',
+  'You are looking for low-fidelity, mass-produced assets',
 ]
 
 export default function ServicesPage() {
@@ -118,10 +142,10 @@ export default function ServicesPage() {
               Services
             </p>
             <h1 className="heading-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-              Services built for execution
+              Immersive digital experiences
             </h1>
             <p className="text-white/50 text-lg max-w-prose mx-auto">
-              We help startups build and evolve web products with a structured delivery process. If you value clarity, speed, and predictable progress, you&apos;ll fit well with Opsquill.
+              We blend high-end design with cutting-edge 3D technology to help experience-based businesses stand out. From luxury hotel sites to interactive AR menus.
             </p>
           </div>
         </div>
@@ -177,18 +201,20 @@ export default function ServicesPage() {
       {/* CTA Section */}
       <section className="py-16 md:py-20 border-t border-white/[0.06]">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>Ready to build?</h2>
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
+            Ready to elevate your presence?
+          </h2>
           <p className="text-white/50 text-lg mb-4 max-w-2xl mx-auto">
-            Start with Sprint 0 to lock scope, confirm UI direction, and create a clear delivery plan.
+            Let&apos;s build a modern website, 3D walkthrough, or AR experience that captures the essence of your business and drives growth.
           </p>
           <p className="text-white/30 text-sm mb-10 max-w-2xl mx-auto">
-            We typically reply within 24 hours after you submit the Sprint 0 request.
+            We typically reply within 24 hours after you submit your request.
           </p>
           <Link
             href="/contact"
             className="inline-flex items-center gap-3 glass-button px-8 py-3.5 text-[#c8a97e] font-semibold text-sm hover:text-white"
           >
-            Start Sprint 0 <ArrowRight className="w-5 h-5" />
+            Start a Project <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>

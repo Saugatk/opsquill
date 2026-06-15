@@ -5,10 +5,10 @@ import { FAQAccordion } from '@/components/faq-accordion'
 
 export const metadata: Metadata = {
   title: 'Process & Pricing | Opsquill',
-  description: 'Our structured development process and transparent pricing. Sprint 0 scope lock, MVP builds from $12k, and monthly product iteration starting at $2k/month.',
+  description: 'Our immersive creation process and transparent pricing. From high-end websites to Gaussian Splatting 3D walkthroughs and AR experiences.',
   openGraph: {
     title: 'Process & Pricing | Opsquill',
-    description: 'Transparent pricing and structured process for startup product development.',
+    description: 'Transparent pricing and structured process for immersive web and 3D experiences.',
     type: 'website',
   },
 }
@@ -16,120 +16,122 @@ export const metadata: Metadata = {
 const processSteps = [
   {
     step: 1,
-    title: 'Sprint 0 / Discovery & Scope Lock (3–5 days)',
-    description: 'We start every engagement with Sprint 0 to lock scope and prevent drift throughout the build.',
+    title: 'Discovery',
+    description: 'We dive deep into your business, the physical space, and your target audience to define the goal.',
     details: [
-      'Clarified requirements + priority list',
-      'UX flow direction',
-      'Technical plan + milestones',
-      'Scope lock to prevent drift',
+      'User journey mapping',
+      'Space/Product analysis',
+      'Definition of key interactive touchpoints',
+      'Technical feasibility & goal setting',
     ]
   },
   {
     step: 2,
-    title: 'UI/UX Design (Figma)',
-    description: 'Fast, practical design work in Figma covering all core screens and user flows.',
+    title: 'Capture & Modeling',
+    description: 'The technical core. We scan your physical space or create optimized 3D assets for the web.',
     details: [
-      'Core screen designs',
-      'User flow mapping',
-      'Responsive layouts',
-      'Design handoff for development',
+      'High-res spatial scanning / Photogrammetry',
+      'Gaussian Splatting processing',
+      '3D model optimization (low-poly/high-detail)',
+      'AR-ready asset creation',
     ]
   },
   {
     step: 3,
-    title: 'Build (4 weeks)',
-    description: 'React/Node development with weekly demos, staged delivery, and QA discipline.',
+    title: 'Build & Optimize',
+    description: 'Integrating the visuals into a high-performance web experience with a focus on speed.',
     details: [
-      'Weekly demos',
-      'Staged delivery',
-      'QA discipline',
-      'Continuous feedback integration',
+      'Premium UI/UX implementation',
+      'Interactive 3D/AR scene assembly',
+      'Performance tuning for mobile browsers',
+      'Cross-device compatibility testing',
     ]
   },
   {
     step: 4,
-    title: 'Launch + Monthly Iteration',
-    description: 'Production deployment followed by continuous support, fixes, and roadmap execution.',
+    title: 'Launch',
+    description: 'Final polish and deployment. We ensure your immersive experience is live and flawless.',
     details: [
-      'Production deployment',
-      'Ongoing support',
-      'Bug fixes and improvements',
-      'Roadmap execution',
+      'Final QA and device testing',
+      'Deployment to production',
+      'Handover of assets',
+      'Post-launch performance monitoring',
     ]
   },
 ]
 
 const pricingTiers = [
   {
-    name: 'Sprint 0 (3–5 days)',
-    price: '$500 – $1,500',
-    note: 'Waived if you move forward with the MVP build.',
+    name: 'Premium Website',
+    price: 'Custom Quote',
+    note: 'Best for luxury brand presence',
     features: [
-      'Clarified requirements + priority list',
-      'UX flow direction',
-      'Technical plan + milestones',
-      'Scope lock to prevent drift',
-    ]
+      'High-conversion, responsive design',
+      'Fast-loading, SEO-optimized',
+      'Custom UI/UX for your brand',
+      'Mobile-first experience',
+      'Basic animations & interactions',
+    ],
   },
   {
-    name: 'MVP Build (4 weeks)',
-    price: '$12,000 – $25,000',
-    note: 'Payment: 40% / 40% / 20%',
+    name: '3D / AR Experience',
+    price: 'Custom Quote',
+    note: 'The core of immersive growth',
     features: [
-      'Sprint 0 scope lock (required)',
-      'UI/UX design in Figma',
-      'React frontend + Node backend',
-      'Auth, roles, dashboards (as needed)',
-      'QA, staging, and production deployment',
-      'Basic documentation + handover',
+      'Gaussian Splatting / 3D Walkthrough',
+      'Interactive AR product/food views',
+      'Web-based (no app required)',
+      'High-fidelity spatial capture',
+      'Optimized for all modern devices',
     ],
     highlighted: true
   },
   {
-    name: 'Launch Support & Iteration',
-    price: '$2,000 – $5,000 / month',
-    note: 'Minimum: 3 months',
+    name: 'Full Immersive Bundle',
+    price: 'Custom Quote',
+    note: 'Complete digital transformation',
     features: [
-      'Sprint planning + weekly delivery rhythm',
-      'Feature development and improvements',
-      'Bug fixes, maintenance, and performance work',
-      'Weekly demos + structured updates',
-    ]
+      'Premium Brand Website',
+      'Full 3D Space Walkthrough',
+      'Integrated AR Product Catalog',
+      'Unified Art Direction',
+      'End-to-end deployment',
+    ],
   },
   {
-    name: 'Managed Product Team (Monthly)',
-    price: 'Starts at $5,000 / month',
-    note: 'Minimum: 3 months',
+    name: 'Enterprise / Custom',
+    price: 'Custom Quote',
+    note: 'For large scale developments',
     features: [
-      'Dedicated product team',
-      'Full-cycle development',
-      'Ongoing roadmap execution',
-      'Priority support and communication',
-    ]
+      'Multi-location 3D captures',
+      'Complex interactive AR systems',
+      'Custom technical integrations',
+      'Ongoing maintenance & updates',
+      'Priority support',
+    ],
   },
 ]
 
 const faqItems = [
   {
-    id: 'ship-4-weeks',
-    question: 'Can you really ship in 4 weeks?',
-    answer: 'Yes, if scope is locked in Sprint 0 and the MVP focuses on core flows.'
+    id: 'gaussian',
+    question: 'What is Gaussian Splatting?',
+    answer: 'It is a cutting-edge 3D rendering technique that allows us to create photorealistic 3D scenes from photos. Unlike traditional 3D models, it captures the exact lighting and detail of a real space, making walkthroughs feel truly immersive.',
   },
   {
-    id: 'design',
-    question: 'Do you do design as well?',
-    answer: 'Yes. UI/UX is included in MVP builds.'
+    id: 'ar-app',
+    question: 'Do customers need to download an app for AR?',
+    answer: 'No. We use WebAR technology, meaning your customers can view your products or food in 3D/AR directly through their mobile browser without installing any third-party apps.',
   },
   {
-    id: 'updates',
-    question: 'How do updates work?',
-    answer: 'Weekly demos + structured progress updates. Async communication supported.'
+    id: 'timeline',
+    question: 'How long does a 3D capture take?',
+    answer: 'Depending on the size of the space and the level of detail required, the capture and processing phase typically takes 1 to 2 weeks.',
   },
   {
-    id: 'retainer',
-    question: 'Can we start without a monthly retainer?',
-    answer: 'Yes. MVP build is fixed. Monthly iteration is optional but recommended.'
+    id: 'devices',
+    question: 'Will these experiences work on all phones?',
+    answer: 'Yes. We optimize all our 3D and AR assets to ensure they run smoothly on both iOS and Android devices, as well as desktop browsers.',
   }
 ]
 
@@ -145,10 +147,10 @@ export default function ProcessPricingPage() {
               How We Work
             </p>
             <h1 className="heading-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-              Process &amp; Pricing
+              Process & Pricing
             </h1>
             <p className="text-white/50 text-lg max-w-prose mx-auto">
-              Transparent engagement models and a structured process designed for predictable, high-quality delivery.
+              Combining artistic vision with technical precision to deliver high-impact immersive experiences.
             </p>
           </div>
         </div>
@@ -157,8 +159,7 @@ export default function ProcessPricingPage() {
       {/* Process Section */}
       <section className="py-12 md:py-16">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
-          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-16 text-center" style={{ fontFamily: 'var(--font-playfair)' }}>Our Process</h2>
-          
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-16 text-center" style={{ fontFamily: 'var(--font-playfair)' }}>Our Creative Process</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((step) => (
               <div key={step.step} className="glass-card-hover p-6">
@@ -166,7 +167,6 @@ export default function ProcessPricingPage() {
                   <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#c8a97e] to-[#d4b896] text-[#0a0a0a] flex items-center justify-center font-bold text-lg mb-4">
                     {step.step}
                   </div>
-                  
                   <div>
                     <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
                     <p className="text-white/50 text-sm mb-4 max-w-prose">{step.description}</p>
@@ -191,7 +191,7 @@ export default function ProcessPricingPage() {
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-16">
             <h2 className="heading-serif text-3xl md:text-4xl text-white mb-4" style={{ fontFamily: 'var(--font-playfair)' }}>Pricing</h2>
-            <p className="text-white/50 text-lg">Transparent ranges and minimums</p>
+            <p className="text-white/50 text-lg">Value-based pricing tailored to your space and goals</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -211,7 +211,6 @@ export default function ProcessPricingPage() {
                     </span>
                   )}
                   <h3 className="text-xl font-bold text-white mb-2">{tier.name}</h3>
-                  
                   <div className="mb-4">
                     <div className="text-2xl lg:text-3xl font-bold text-white mb-1">{tier.price}</div>
                     <div className="text-sm text-white/40 italic">{tier.note}</div>
@@ -240,7 +239,6 @@ export default function ProcessPricingPage() {
       <section className="py-12 md:py-16 border-t border-white/[0.06]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="heading-serif text-3xl md:text-4xl text-white mb-12 text-center" style={{ fontFamily: 'var(--font-playfair)' }}>Frequently Asked Questions</h2>
-          
           <FAQAccordion items={faqItems} />
         </div>
       </section>
@@ -248,15 +246,15 @@ export default function ProcessPricingPage() {
       {/* CTA Section */}
       <section className="py-16 md:py-20 border-t border-white/[0.06]">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>Ready to start?</h2>
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>Ready to elevate your space?</h2>
           <p className="text-white/50 text-lg mb-10 max-w-2xl mx-auto">
-            Tell us what you&apos;re building. We&apos;ll reply within 24 hours with next steps.
+            Tell us about your project. We&apos;ll provide a custom quote and timeline within 24 hours.
           </p>
           <Link
             href="/contact"
             className="inline-flex items-center gap-3 glass-button px-8 py-3.5 text-[#c8a97e] font-semibold text-sm hover:text-white"
           >
-            Start Sprint 0 <ArrowRight className="w-5 h-5" />
+            Start a Project <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
       </section>

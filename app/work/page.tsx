@@ -16,38 +16,53 @@ export default function WorkPage() {
     setModalOpen(true)
   }
 
+  // Combine all projects into one pool
+  const allProjects = [...liveProjects, ...internalProjects]
+
+  // STRICT FILTERING: Only projects with these exact categories will enter these sections
+  const websiteProjects = allProjects.filter(p => p.category === 'Website')
+  const threeDProjects = allProjects.filter(p => p.category === '3D Walkthrough')
+  const arProjects = allProjects.filter(p => p.category === 'AR')
+  
+  // EVERYTHING ELSE (including 'Software') goes here
+  const otherProjects = allProjects.filter(p => 
+    p.category !== 'Website' && 
+    p.category !== '3D Walkthrough' && 
+    p.category !== 'AR'
+  )
+
   return (
     <div>
-      {/* Hero Section */}
+      {/* ==================== HERO SECTION ==================== */}
       <section className="relative py-24 md:py-32 overflow-hidden">
         <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] rounded-full bg-[#c8a97e]/8 blur-[150px] animate-warm-pulse pointer-events-none" />
+        
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <p className="section-label justify-center mb-6">
               Portfolio
             </p>
             <h1 className="heading-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-              Selected work
+              Selected experiences
             </h1>
             <p className="text-white/50 text-lg max-w-prose mx-auto">
-              A few public examples of what we&apos;ve built. Click any card to see project details.
+              From premium brand websites to high-fidelity 3D spaces, AR visualizations, and specialized software.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Featured Live Projects */}
+      {/* ==================== CATEGORY: WEBSITES ==================== */}
       <section className="py-12 md:py-16">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <p className="section-label mb-4">
-            Live Projects
+            Digital Presence
           </p>
           <h2 className="heading-serif text-3xl md:text-4xl text-white mb-10" style={{ fontFamily: 'var(--font-playfair)' }}>
-            Shipped &amp; running
+            Engaging Websites
           </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-            {liveProjects.map((project) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+            {websiteProjects.map((project) => (
               <WorkCard
                 key={project.id}
                 project={project}
@@ -58,18 +73,17 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* Internal Systems */}
+      {/* ==================== CATEGORY: 3D WALKTHROUGHS ==================== */}
       <section className="py-12 md:py-16 border-t border-white/[0.06]">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <p className="section-label mb-4">
-            Internal Systems
+            Immersive Spaces
           </p>
           <h2 className="heading-serif text-3xl md:text-4xl text-white mb-10" style={{ fontFamily: 'var(--font-playfair)' }}>
-            More systems we&apos;ve built
+            3D Walkthroughs
           </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {internalProjects.map((project) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+            {threeDProjects.map((project) => (
               <WorkCard
                 key={project.id}
                 project={project}
@@ -80,25 +94,67 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* ==================== CATEGORY: AR EXPERIENCES ==================== */}
+      <section className="py-12 md:py-16 border-t border-white/[0.06]">
+        <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
+          <p className="section-label mb-4">
+            Augmented Reality
+          </p>
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-10" style={{ fontFamily: 'var(--font-playfair)' }}>
+            AR Product Views
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+            {arProjects.map((project) => (
+              <WorkCard
+                key={project.id}
+                project={project}
+                onClick={() => openProject(project)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== CATEGORY: MORE WORK (SOFTWARE GOES HERE) ==================== */}
+      <section className="py-12 md:py-16 border-t border-white/[0.06]">
+        <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
+          <p className="section-label mb-4">
+            More Work
+          </p>
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-10" style={{ fontFamily: 'var(--font-playfair)' }}>
+            Selected Projects
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+            {otherProjects.map((project) => (
+              <WorkCard
+                key={project.id}
+                project={project}
+                onClick={() => openProject(project)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== CTA SECTION ==================== */}
       <section className="py-16 md:py-20 border-t border-white/[0.06]">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
           <h2 className="heading-serif text-3xl md:text-4xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-            Building something similar?
+            Ready to transform your space?
           </h2>
           <p className="text-white/50 text-lg mb-10 max-w-2xl mx-auto">
-            Let&apos;s discuss your project. Start with Sprint 0 to lock scope and get moving fast.
+            Whether it&apos;s a luxury hotel website, a 3D restaurant tour, or a custom business system, let&apos;s build something unforgettable.
           </p>
           <Link
             href="/contact"
             className="inline-flex items-center gap-3 glass-button px-8 py-3.5 text-[#c8a97e] font-semibold text-sm hover:text-white"
           >
-            Start Sprint 0 <ArrowRight className="w-4 h-4" />
+            Start a Project <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
 
-      {/* Modal */}
+      {/* ==================== MODAL ==================== */}
       <ProjectModal
         project={selectedProject}
         open={modalOpen}
