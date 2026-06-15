@@ -88,54 +88,7 @@ export const liveProjects: Project[] = [
 
 export const internalProjects: Project[] = [
   // ==================== NEW 3D & AR PROJECTS ====================
-  {
-    id: 'restaurant-3d-1',
-    title: 'Fine Dining 3D Experience',
-    category: '3D Walkthrough',
-    summary:
-      'An immersive, high-fidelity 3D walkthrough of a luxury restaurant. We used Gaussian Splatting to capture the exact mood and ambiance of the space.',
-    whatWeDid: [
-      'Captured spatial data using high-resolution scanning',
-      'Processed Gaussian Splats for photorealistic rendering',
-      'Optimized 3D assets for seamless web browser performance',
-      'Implemented interactive navigation hotspots',
-    ],
-    tech: ['Gaussian Splatting', 'SuperSplat', 'Three.js', 'WebGPU'],
-    imageUrl: 'https://placehold.co/600x400/0B1220/C8A97E?text=Restaurant+3D+1',
-    initials: 'R1',
-  },
-  {
-    id: 'restaurant-3d-2',
-    title: 'Modern Bistro Virtual Tour',
-    category: '3D Walkthrough',
-    summary:
-      'A complete interactive 3D tour of a modern bistro, allowing potential customers to explore the seating and interior design before visiting.',
-    whatWeDid: [
-      'Created an optimized mesh-based 3D environment',
-      'Developed a smooth first-person navigation system',
-      'Integrated a custom lighting setup to mimic the venue mood',
-      'Ensured fast loading times across mobile and desktop',
-    ],
-    tech: ['Three.js', 'React Three Fiber', 'WebGL'],
-    imageUrl: 'https://placehold.co/600x400/0B1220/C8A97E?text=Restaurant+3D+2',
-    initials: 'R2',
-  },
-  {
-    id: 'saloon-3d',
-    title: 'Premium Grooming Saloon Tour',
-    category: '3D Walkthrough',
-    summary:
-      'A high-end virtual tour of a luxury grooming saloon, showcasing the premium facilities and professional environment.',
-    whatWeDid: [
-      'Full spatial capture and 3D reconstruction of the venue',
-      'Implemented interactive 360° view points',
-      'Optimized textures for a high-end, luxury visual feel',
-      'Integrated seamlessly into a brand website',
-    ],
-    tech: ['Gaussian Splatting', 'Three.js', 'Vercel'],
-    imageUrl: 'https://placehold.co/600x400/0B1220/C8A97E?text=Saloon+3D',
-    initials: 'SL',
-  },
+ 
   {
     id: 'ar-food-menu',
     title: 'Interactive AR Food Menu',

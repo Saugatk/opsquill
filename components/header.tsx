@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
 
 const navigationLinks = [
@@ -30,10 +31,14 @@ export default function Header() {
         <nav className="flex items-center justify-between">
           {/* Logo - Left */}
           <Link href="/" className="flex items-center gap-2.5 z-10 group">
-            {/* Small circle logo mark */}
-            <div className="w-8 h-8 rounded-full bg-white/10 border border-white/15 flex items-center justify-center group-hover:bg-white/15 transition-all duration-300">
-              <span className="text-sm font-bold text-white">O</span>
-            </div>
+            <Image
+              src="/images/logo.png"
+              alt="Opsquill logo"
+              width={36}
+              height={36}
+              className="rounded-full object-contain"
+              priority
+            />
             <span className="text-lg font-bold text-white tracking-tight">Opsquill</span>
           </Link>
 

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const footerLinks = {
   Explore: [
@@ -25,7 +26,16 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-14">
           {/* Brand */}
           <div className="col-span-2">
-            <h3 className="text-xl font-bold text-white mb-3">Opsquill</h3>
+            <div className="flex items-center gap-2.5 mb-3">
+              <Image
+                src="/images/logo.png"
+                alt="Opsquill logo"
+                width={32}
+                height={32}
+                className="rounded-full object-contain"
+              />
+              <h3 className="text-xl font-bold text-white">Opsquill</h3>
+            </div>
             <p className="text-xs text-white/40 leading-relaxed mb-4 max-w-[250px]">
               Build. Ship. Operate. A product-focused software studio building web apps for startups.
             </p>

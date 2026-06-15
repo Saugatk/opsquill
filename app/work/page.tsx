@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { WorkCard } from '@/components/work-card'
 import { ProjectModal } from '@/components/project-modal'
+import { ModelViewerCard } from '@/components/ModelViewerCard'
 import { liveProjects, internalProjects, type Project } from '@/lib/projects'
 
 export default function WorkPage() {
@@ -79,18 +80,43 @@ export default function WorkPage() {
           <p className="section-label mb-4">
             Immersive Spaces
           </p>
-          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-10" style={{ fontFamily: 'var(--font-playfair)' }}>
+          <h2 className="heading-serif text-3xl md:text-4xl text-white mb-4" style={{ fontFamily: 'var(--font-playfair)' }}>
             3D Walkthroughs
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-            {threeDProjects.map((project) => (
-              <WorkCard
-                key={project.id}
-                project={project}
-                onClick={() => openProject(project)}
-              />
-            ))}
+          <p className="text-white/40 text-[15px] mb-10 max-w-2xl">
+            Explore our immersive 3D environments — drag to rotate, pinch to zoom, and experience every detail of the space in real time.
+          </p>
+
+          {/* ── Live 3D model viewers ── */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <ModelViewerCard
+              title="Newa Lahana"
+              modelSrc="/models/model1.glb"
+              subtitle="Full interior walkthrough"
+              badge="3D Live"
+            />
+            <ModelViewerCard
+              title="The Doors Family"
+              modelSrc="/models/model2.glb"
+              subtitle="Full interior walkthrough"
+              badge="3D Live"
+            />
           </div>
+
+          {/* ── Project cards from data (if any) ── */}
+          {threeDProjects.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+              {threeDProjects.map((project) => (
+                <WorkCard
+                  key={project.id}
+                  project={project}
+                  onClick={() => openProject(project)}
+                />
+              ))}
+            </div>
+          )}
+
+          {threeDProjects.length === 0 && <div className="mb-8" />}
         </div>
       </section>
 
