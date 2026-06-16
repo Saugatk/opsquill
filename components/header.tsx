@@ -9,6 +9,7 @@ const navigationLinks = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/process-pricing', label: 'Process & Pricing' },
+  { href: '/blog', label: 'Blog' },
 ]
 
 export default function Header() {

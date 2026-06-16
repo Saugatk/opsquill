@@ -8,6 +8,7 @@ export type Project = {
   href?: string 
   image?: string 
   imageUrl?: string 
+  caseStudyUrl?: string
   initials?: string
 }
 
@@ -27,6 +28,7 @@ export const liveProjects: Project[] = [
     ],
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
     href: 'https://wildflowhomestay.com',
+    caseStudyUrl: '/work/wildflow-jungle-retreat',
     imageUrl: '/images/img1.png',
     initials: 'WF',
   },
@@ -45,6 +47,7 @@ export const liveProjects: Project[] = [
     ],
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
     href: 'https://sparklenatureguide.com',
+    caseStudyUrl: '/work/sparkle-nature-guide',
     imageUrl: '/images/img3.png',
     initials: 'SN',
   },
@@ -63,6 +66,7 @@ export const liveProjects: Project[] = [
   ],
   tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
   href: 'https://swimmingpoolrestro.vercel.app/',
+  caseStudyUrl: '/work/khukuri-restaurant-menu',
   imageUrl: '/images/img2.png',
   initials: 'KR',
 },
@@ -81,6 +85,7 @@ export const liveProjects: Project[] = [
   ],
   tech: ['Next.js', 'React', 'Tailwind CSS'],
   href: 'https://k-kinfotech.com/',
+  caseStudyUrl: '/work/k-infotech',
   imageUrl: '/images/img7.png',
   initials: 'KK',
 },
@@ -137,7 +142,8 @@ export const internalProjects: Project[] = [
   ],
   tech: ['Next.js', 'React', 'Node.js', 'PostgreSQL'],
   imageUrl: '/images/img4.png',
-   href: 'https://scopeos.vercel.app/',
+  href: 'https://scopeos.vercel.app/',
+  caseStudyUrl: '/work/scopeos',
   initials: 'SO',
 },
 {

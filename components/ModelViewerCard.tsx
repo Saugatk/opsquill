@@ -198,7 +198,7 @@ export function ModelViewerCard({
           {/* model-viewer stage */}
           <div className="mv-stage">
 
-            {/* Skeleton — fades out once loaded */}
+            {/* Skeleton fades out once loaded */}
             <div
               className="mv-skeleton"
               style={{ opacity: isLoaded ? 0 : 1, pointerEvents: 'none' }}
@@ -208,7 +208,7 @@ export function ModelViewerCard({
             </div>
 
             {/*
-              FIX 2: No onLoad here — load event is captured via ref above.
+              FIX 2: No onLoad here load event is captured via ref above.
               FIX 3: Boolean attributes passed as "" (empty string) for
                      correct Web Component attribute reflection in React.
             */}
@@ -225,7 +225,8 @@ export function ModelViewerCard({
               shadow-softness="0.9"
               exposure="0.9"
               interaction-prompt="auto"
-              loading="eager"
+              loading="lazy"
+              reveal="auto"
               /* ── Camera: start close/inside the model ── */
               camera-orbit="0deg 85deg 15%"
               field-of-view="75deg"

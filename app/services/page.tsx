@@ -3,12 +3,40 @@ import Link from 'next/link'
 import { ArrowRight, Check, X } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Services | Opsquill | Immersive Web & 3D Studio',
-  description: 'Premium websites, interactive 3D walkthroughs, and AR product views. Opsquill creates immersive digital experiences for hospitality, real estate, and luxury brands.',
+  title: 'Software Development Services Web, MVPs & Custom Solutions',
+  description:
+    'Opsquill offers software development services including web development, MVP development for startups, and custom business software solutions.',
+  keywords: [
+    'software development services',
+    'web development services',
+    'MVP development services',
+    'custom software solutions',
+    'business software development',
+  ],
+  alternates: {
+    canonical: 'https://opsquill.qzz.io/services',
+  },
   openGraph: {
-    title: 'Services | Opsquill',
-    description: 'Engaging websites, 3D walkthroughs, and AR product views for experience-based businesses.',
+    title: 'Software Development Services | Opsquill',
+    description:
+      'Web development services, MVP development, and custom software solutions for startups and growing businesses.',
     type: 'website',
+    url: 'https://opsquill.qzz.io/services',
+    images: [
+      {
+        url: '/images/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Opsquill Services Web Development & 3D Experiences',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Software Development Services | Opsquill',
+    description:
+      'Web development services, MVP development, and custom software solutions for growing businesses.',
+    images: ['/images/og-image.png'],
   },
 }
 
@@ -27,8 +55,8 @@ interface Service {
 const services: Service[] = [
   {
     id: 'websites',
-    title: 'Engaging Websites',
-    description: 'Modern, responsive, and visually strong websites designed to convert visitors into guests and customers.',
+    title: 'Custom Web Development',
+    description: 'Modern, responsive, and visually strong websites designed to convert visitors into customers built with Next.js for speed and SEO.',
     sections: [
       {
         label: 'Deliverables',
@@ -37,7 +65,7 @@ const services: Service[] = [
           'Mobile-first, fully responsive development',
           'Conversion-focused layouts & clear CTAs',
           'Performance optimization for fast loading',
-          'SEO-ready architecture',
+          'SEO-ready architecture with structured data',
         ],
       },
       {
@@ -45,15 +73,67 @@ const services: Service[] = [
         items: [
           'Hotels, Resorts & Boutique Stays',
           'Restaurants, Cafés & Fine Dining',
-          'Travel Brands & Experience Agencies',
-          'Luxury Product Businesses',
+          'Startups & SaaS Products',
+          'Service Businesses & Agencies',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mvp-development',
+    title: 'MVP Development for Startups',
+    description: 'Ship a working product in weeks, not months. We build lean, scalable MVPs so you can validate your idea and attract investors fast.',
+    sections: [
+      {
+        label: 'What We Build',
+        items: [
+          'Full-stack web applications (Next.js + Node.js)',
+          'User authentication & role-based access',
+          'Database design & API architecture',
+          'Admin dashboards & analytics views',
+          'Production deployment on Vercel / cloud',
+        ],
+      },
+      {
+        label: 'Best for',
+        items: [
+          'Early-stage startups & solo founders',
+          'SaaS product validation',
+          'Internal business tools',
+          'Marketplace & platform MVPs',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'restaurant-qr',
+    title: 'Restaurant Websites & QR Menus',
+    description: 'Digital QR menu systems and restaurant websites that load instantly on any phone no app download required.',
+    sections: [
+      {
+        label: 'Included',
+        items: [
+          'QR-accessible digital menu system',
+          'Mobile-first design for fast browsing',
+          'Menu category & item management',
+          'AR food visualization (optional add-on)',
+          'Instant deploy via Vercel',
+        ],
+      },
+      {
+        label: 'Best for',
+        items: [
+          'Restaurants, Cafés & Bars',
+          'Hotel dining & pool venues',
+          'Cloud kitchens & food courts',
+          'Fine dining & tasting menus',
         ],
       },
     ],
   },
   {
     id: 'immersive-3d',
-    title: '3D Immersive Walkthroughs',
+    title: '3D Walkthroughs & Virtual Tours',
     description: 'High-fidelity interactive spaces that allow your customers to explore your property or venue from anywhere in the world.',
     sections: [
       {
@@ -73,49 +153,6 @@ const services: Service[] = [
           'Hotel Rooms & Suite Showcases',
           'Commercial Spaces & Showrooms',
           'Interior Design Portfolios',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'ar-views',
-    title: 'AR Product & Food Views',
-    description: 'Bridge the gap between digital and physical by letting customers visualize products or menu items in their own real space.',
-    sections: [
-      {
-        label: 'Included',
-        items: [
-          'AR-ready 3D model creation',
-          'WebAR integration (no app download required)',
-          'Interactive 360° product rotations',
-          'Scale-accurate product visualization',
-          'Optimized assets for mobile browsers',
-        ],
-      },
-      {
-        label: 'Best for',
-        items: [
-          'Restaurants (Interactive AR Menus)',
-          'Furniture & Home Decor Brands',
-          'Consumer Electronics & Physical Products',
-          'Jewelry & Luxury Goods',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'full-experience',
-    title: 'Full Immersive Package',
-    description: 'A complete digital transformation combining a premium website with integrated 3D and AR assets for a seamless user journey.',
-    sections: [
-      {
-        label: 'The Bundle',
-        items: [
-          'High-end brand website',
-          'Integrated 3D property walkthroughs',
-          'AR product/food catalog',
-          'Unified visual identity & art direction',
-          'End-to-end deployment & optimization',
         ],
       },
     ],
@@ -155,11 +192,19 @@ export default function ServicesPage() {
       <section className="py-12 md:py-16">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {services.map((service) => (
+            {services.map((service) => {
+              const serviceLinks: Record<string, string> = {
+                websites: '/services/web-development',
+                'mvp-development': '/services/mvp-development',
+                'restaurant-qr': '/services/restaurant-website-development',
+                'immersive-3d': '/services/3d-walkthroughs',
+              }
+              const learnMoreHref = serviceLinks[service.id]
+              return (
               <div
                 key={service.id}
                 id={service.id}
-                className="glass-card-hover p-6 lg:p-8"
+                className="glass-card-hover p-6 lg:p-8 flex flex-col"
               >
                 <h3 className="text-xl font-bold text-white mb-2">{service.title}</h3>
                 <p className="text-white/50 text-sm mb-6 max-w-prose">{service.description}</p>
@@ -177,8 +222,20 @@ export default function ServicesPage() {
                     </ul>
                   </div>
                 ))}
+
+                {learnMoreHref && (
+                  <div className="mt-auto pt-6">
+                    <Link
+                      href={learnMoreHref}
+                      className="inline-flex items-center gap-2 text-[#c8a97e] text-xs font-semibold group"
+                    >
+                      Learn more <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
+                )}
               </div>
-            ))}
+              )
+            })}
 
             {/* Not a Fit card */}
             <div className="glass-card p-6 lg:p-8 !border-dashed !border-[#c8a97e]/15">

@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /private
 
-Sitemap: https://opsquill.io/sitemap.xml
+Sitemap: https://opsquill.qzz.io/sitemap.xml

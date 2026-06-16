@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import { ExternalLink, FileText } from 'lucide-react'
 import {
   Dialog,
@@ -101,6 +103,14 @@ export function ProjectModal({ project, open, onOpenChange }: ProjectModalProps)
               Close
             </Button>
           </DialogClose>
+          {project.caseStudyUrl && (
+            <Link href={project.caseStudyUrl}>
+              <Button className="bg-[#c8a97e] hover:bg-[#b0946d] text-white gap-2">
+                Read Case Study <FileText className="w-4 h-4" />
+              </Button>
+            </Link>
+          )}
+
           {project.href ? (
             <a
               href={project.href}

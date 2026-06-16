@@ -42,23 +42,23 @@ const teamMembers = [
 const whyUsItems = [
   {
     icon: Target,
-    title: 'Focused Expertise',
-    text: 'Specialized in the intersection of high end web design and 3D immersive technology.',
+    title: 'Results Over Complexity',
+    text: 'We cut what does not matter and focus on the features and pages that generate leads and revenue for your business.',
   },
   {
     icon: Cpu,
-    title: 'Modern 3D Tech',
-    text: 'Utilizing Gaussian Splatting, SuperSplat, and AR to create cutting edge digital experiences.',
+    title: 'Modern Tech Stack',
+    text: 'Next.js, Node.js, PostgreSQL, and 3D web technologies chosen for performance and long-term maintainability.',
   },
   {
     icon: TrendingUp,
-    title: 'Real Business Impact',
-    text: 'Designed to increase bookings, sales, and customer engagement through superior visualization.',
+    title: 'Business-First Thinking',
+    text: 'Every decision design, copy, or feature is measured against one question: does this help the business grow?',
   },
   {
     icon: CheckCircle,
-    title: 'Clean Execution',
-    text: 'Premium delivery with a focus on performance, responsiveness, and clear communication.',
+    title: 'Senior Execution',
+    text: 'Small team, direct communication, and senior-level work on every project. No junior handoffs, no account managers.',
   },
 ]
 
@@ -73,9 +73,9 @@ export default function HomePage() {
 
   return (
     <div className="overflow-hidden">
-      {/* ==================== HERO SECTION — Train Window Frame ==================== */}
+      {/* ==================== HERO SECTION Train Window Frame ==================== */}
       <section className="train-window-hero">
-        {/* Background Video — the "landscape outside the window" */}
+        {/* Background Video the "landscape outside the window" */}
         <video
           autoPlay
           loop
@@ -97,14 +97,14 @@ export default function HomePage() {
           <div className="train-seat-left" />
           <div className="train-seat-right" />
         </div>
-        {/* Hero Content — Centered on top of the window view */}
+        {/* Hero Content Centered on top of the window view */}
         <div className="hero-content">
           <div className="max-w-3xl mx-auto flex flex-col items-center">
             {/* Badge */}
             <div className="animate-fade-in-up opacity-0" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
               <div className="glass-nav-pill px-5 py-2 mb-8 inline-flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#c8a97e] animate-warm-pulse" />
-                <span className="text-white/70 text-xs font-medium tracking-wide">Immersive Web & 3D Studio</span>
+                <span className="text-white/70 text-xs font-medium tracking-wide">Web Development & 3D Experience Studio</span>
               </div>
             </div>
             {/* Main Heading */}
@@ -113,14 +113,14 @@ export default function HomePage() {
                 className="heading-serif text-5xl md:text-6xl lg:text-[5.5rem] text-white mb-8"
                 style={{ fontFamily: 'var(--font-playfair)' }}
               >
-                Immersive Web &<br />
-                3D Experiences
+                Websites, MVPs &<br />
+                Custom Software.
               </h1>
             </div>
             {/* Subtitle */}
             <div className="animate-fade-in-up opacity-0" style={{ animationDelay: '600ms', animationFillMode: 'forwards' }}>
               <p className="text-white/60 max-w-xl mb-10 text-sm md:text-base leading-relaxed text-center">
-                We create engaging websites, interactive 3D walkthroughs, and AR product views that help customers explore spaces and products before they visit or buy.
+                Opsquill helps startups and businesses launch faster with high-performance websites, custom software systems, QR menu platforms, and immersive 3D experiences.
               </p>
             </div>
             {/* CTA Buttons */}
@@ -136,7 +136,7 @@ export default function HomePage() {
                 href="/work"
                 className="border border-white/20 text-white/80 px-8 py-3.5 rounded-full font-medium text-sm hover:bg-white/5 hover:text-white transition-all duration-300 flex items-center gap-3"
               >
-                View Work <ArrowRight className="w-4 h-4" />
+                View Our Work <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -164,7 +164,7 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-              {/* Right - Info Card */}
+              {/* Right Info Card */}
               <div className="flex items-center gap-4 glass-card px-5 py-3">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-[#c8a97e]/15 flex items-center justify-center">
@@ -192,45 +192,56 @@ export default function HomePage() {
       <section className="py-16 md:py-24">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            {/* Left - Content */}
+            {/* Left Content */}
             <div>
               <p className="section-label mb-4">
                 What We Do
               </p>
               <h2 className="heading-serif text-4xl md:text-[3.2rem] text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-                Websites. 3D Walkthroughs.<br />
-                AR Views.
+                Software development
+                <br />services that deliver.
               </h2>
               <p className="text-white/40 text-[13px] leading-relaxed max-w-prose mb-8">
-                We blend high impact aesthetics with immersive technology to create digital spaces that captivate and convert. From premium brand sites to interactive 3D walkthroughs.
+                We work with startups, restaurants, hospitality brands, and growing businesses to build digital products that generate leads, improve operations, and create better customer experiences.
               </p>
               <Link
                 href="/services"
                 className="inline-flex items-center gap-2 text-[#c8a97e] text-sm font-semibold group"
               >
-                Explore Services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                View all services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
-            {/* Right - Service Cards */}
+            {/* Right Service Cards */}
             <div className="space-y-4">
               {[
                 {
-                  title: 'Engaging Websites',
-                  text: 'Modern, responsive, visually strong websites for hotels, resorts, restaurants, and experience based brands.',
+                  title: 'Web Development',
+                  text: 'Modern websites built for speed, trust, and conversion.',
+                  href: '/services/web-development',
+                },
+                {
+                  title: 'MVP Development',
+                  text: 'Validate your startup idea quickly without wasting months on unnecessary features.',
+                  href: '/services/mvp-development',
+                },
+                {
+                  title: 'Custom Software',
+                  text: 'Internal tools, business systems, dashboards, and workflow automation.',
+                  href: '/services',
                 },
                 {
                   title: '3D Walkthroughs',
-                  text: 'Interactive walkthroughs and room views using Gaussian Splatting, SuperSplat, and mesh based experiences.',
-                },
-                {
-                  title: 'AR Food & Product Views',
-                  text: 'AR ready models allowing customers to visualize products or menu items in their own real world space.',
+                  text: 'Interactive virtual experiences that showcase spaces before customers arrive.',
+                  href: '/services/3d-walkthroughs',
                 },
               ].map((item) => (
-                <div key={item.title} className="glass-card-hover p-5">
-                  <h3 className="font-bold text-white text-sm mb-1.5">{item.title}</h3>
+                <Link key={item.title} href={item.href} className="glass-card-hover p-5 block group">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-bold text-white text-sm mb-1.5">{item.title}</h3>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#c8a97e] flex-shrink-0 mt-0.5 group-hover:translate-x-1 transition-transform" />
+                  </div>
                   <p className="text-white/40 text-[13px] leading-relaxed max-w-prose">{item.text}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -244,21 +255,20 @@ export default function HomePage() {
       <section className="py-16 md:py-24 relative section-warm-bg">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-16 items-start">
-            {/* Left - Content */}
+            {/* Left Content */}
             <div>
               <p className="section-label mb-4">
-                Why Us
+                Why Opsquill
               </p>
               <h2 className="heading-serif text-4xl md:text-[3.2rem] text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-                Why brands<br />
-                trust<br />
-                Opsquill.
+                Built for businesses
+                <br />that need results.
               </h2>
               <p className="text-white/40 text-[13px] leading-relaxed max-w-prose">
-                We combine artistic vision with technical precision to deliver immersive experiences that drive real business growth.
+                We build software for founders and operators who need things done properly not just quickly. Senior execution, honest communication, and work that moves the needle.
               </p>
             </div>
-            {/* Right - Cards */}
+            {/* Right Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {whyUsItems.map((item) => {
                 const Icon = item.icon
@@ -284,11 +294,14 @@ export default function HomePage() {
       <section className="py-16 md:py-20">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <p className="section-label mb-4">
-            Featured Work
+            Portfolio
           </p>
-          <h2 className="heading-serif text-4xl md:text-[3.2rem] text-white mb-12" style={{ fontFamily: 'var(--font-playfair)' }}>
-            Selected experiences.
+          <h2 className="heading-serif text-4xl md:text-[3.2rem] text-white mb-4" style={{ fontFamily: 'var(--font-playfair)' }}>
+            Projects Built for Real Businesses.
           </h2>
+          <p className="text-white/40 text-[13px] leading-relaxed max-w-prose mb-10">
+            From hospitality websites and restaurant systems to startup products and immersive digital experiences every project is built around measurable business outcomes.
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
             {liveProjects.map((project) => (
               <WorkCard
@@ -298,13 +311,22 @@ export default function HomePage() {
               />
             ))}
           </div>
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-3 text-[#c8a97e] text-sm font-semibold group"
-          >
-            View all work{' '}
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-3 text-[#c8a97e] text-sm font-semibold group"
+            >
+              View all projects{' '}
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-3 text-white/40 text-sm font-medium hover:text-white/70 transition-colors group"
+            >
+              Explore our services{' '}
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -374,18 +396,26 @@ export default function HomePage() {
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="heading-serif text-4xl md:text-5xl lg:text-[3.5rem] text-white mb-8" style={{ fontFamily: 'var(--font-playfair)' }}>
-              Ready to make your space<br />
-              or product interactive?
+              Ready to Build<br />
+              Something Valuable?
             </h2>
             <p className="text-white/40 text-sm leading-relaxed mb-10 max-w-prose mx-auto">
-              Let’s build a modern website, 3D walkthrough, or AR experience for your business that captivates your audience and drives conversions.
+              Whether you need a website, a startup MVP, a custom software platform, or a 3D experience we can help you move from idea to launch.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-3 glass-button px-10 py-4 text-[#c8a97e] font-semibold text-sm hover:text-white"
-            >
-              Start a Project <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-3 glass-button px-10 py-4 text-[#c8a97e] font-semibold text-sm hover:text-white"
+              >
+                Start a Project <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="border border-white/20 text-white/80 px-8 py-4 rounded-full font-medium text-sm hover:bg-white/5 transition-all duration-300"
+              >
+                View All Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>

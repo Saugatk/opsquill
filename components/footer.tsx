@@ -2,20 +2,23 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 const footerLinks = {
-  Explore: [
-    { label: 'Services', href: '/services' },
-    { label: 'Our Work', href: '/work' },
-    { label: 'Process', href: '/process-pricing' },
+  Services: [
+    { label: 'Web Development', href: '/services/web-development' },
+    { label: 'MVP Development', href: '/services/mvp-development' },
+    { label: 'Restaurant & QR Menus', href: '/services/restaurant-website-development' },
+    { label: '3D Walkthroughs', href: '/services/3d-walkthroughs' },
+    { label: 'All Services', href: '/services' },
   ],
-  Resources: [
-    { label: 'Help Center', href: '/contact' },
-    { label: 'Pricing', href: '/process-pricing' },
+  Portfolio: [
+    { label: 'Our Work', href: '/work' },
+    { label: 'Process & Pricing', href: '/process-pricing' },
     { label: 'FAQ', href: '/process-pricing' },
   ],
   Company: [
     { label: 'About Us', href: '/' },
-    { label: 'Contact', href: '/contact' },
-    { label: 'Start Sprint 0', href: '/contact' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Contact Us', href: '/contact' },
+    { label: 'Start a Project', href: '/contact' },
   ],
 }
 
@@ -37,7 +40,7 @@ export default function Footer() {
               <h3 className="text-xl font-bold text-white">Opsquill</h3>
             </div>
             <p className="text-xs text-white/40 leading-relaxed mb-4 max-w-[250px]">
-              Build. Ship. Operate. A product-focused software studio building web apps for startups.
+              Custom websites, MVPs, restaurant QR menus, 3D walkthroughs & AR experiences built to rank and convert.
             </p>
             <div className="space-y-2 mb-6">
               <a

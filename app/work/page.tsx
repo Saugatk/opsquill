@@ -44,11 +44,17 @@ export default function WorkPage() {
               Portfolio
             </p>
             <h1 className="heading-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-              Selected experiences
+              Selected work & case studies
             </h1>
-            <p className="text-white/50 text-lg max-w-prose mx-auto">
-              From premium brand websites to high-fidelity 3D spaces, AR visualizations, and specialized software.
+            <p className="text-white/50 text-lg max-w-prose mx-auto mb-6">
+              Custom websites, MVPs, restaurant QR menus, 3D walkthroughs, and AR experiences built for real businesses.
             </p>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 text-[#c8a97e] text-sm font-semibold group"
+            >
+              Explore our services <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
       </section>
@@ -84,7 +90,7 @@ export default function WorkPage() {
             3D Walkthroughs
           </h2>
           <p className="text-white/40 text-[15px] mb-10 max-w-2xl">
-            Explore our immersive 3D environments — drag to rotate, pinch to zoom, and experience every detail of the space in real time.
+            Explore our immersive 3D environments drag to rotate, pinch to zoom, and experience every detail of the space in real time.
           </p>
 
           {/* ── Live 3D model viewers ── */}
@@ -166,17 +172,25 @@ export default function WorkPage() {
       <section className="py-16 md:py-20 border-t border-white/[0.06]">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
           <h2 className="heading-serif text-3xl md:text-4xl text-white mb-6" style={{ fontFamily: 'var(--font-playfair)' }}>
-            Ready to transform your space?
+            Ready to start your next project?
           </h2>
           <p className="text-white/50 text-lg mb-10 max-w-2xl mx-auto">
-            Whether it&apos;s a luxury hotel website, a 3D restaurant tour, or a custom business system, let&apos;s build something unforgettable.
+            Whether it&apos;s a custom website, a startup MVP, a restaurant QR menu, or a 3D walkthrough let&apos;s build something that drives real results.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 glass-button px-8 py-3.5 text-[#c8a97e] font-semibold text-sm hover:text-white"
-          >
-            Start a Project <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 glass-button px-8 py-3.5 text-[#c8a97e] font-semibold text-sm hover:text-white"
+            >
+              Start a Project <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/services"
+              className="border border-white/20 text-white/80 px-8 py-3.5 rounded-full font-medium text-sm hover:bg-white/5 transition-all duration-300"
+            >
+              View Our Services
+            </Link>
+          </div>
         </div>
       </section>
 

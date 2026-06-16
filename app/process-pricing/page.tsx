@@ -4,12 +4,41 @@ import { ArrowRight, Check } from 'lucide-react'
 import { FAQAccordion } from '@/components/faq-accordion'
 
 export const metadata: Metadata = {
-  title: 'Process & Pricing | Opsquill',
-  description: 'Our immersive creation process and transparent pricing. From high-end websites to Gaussian Splatting 3D walkthroughs and AR experiences.',
+  title: 'How We Work Web Development Process & Pricing',
+  description:
+    'Transparent 4-step process and custom pricing for websites, MVP development, restaurant QR menus, 3D walkthroughs, and AR experiences. Reply within 24 hours.',
+  keywords: [
+    'web development process',
+    'website pricing',
+    'how web development works',
+    '3D walkthrough cost',
+    'MVP development pricing',
+    'web agency process',
+  ],
+  alternates: {
+    canonical: 'https://opsquill.qzz.io/process-pricing',
+  },
   openGraph: {
     title: 'Process & Pricing | Opsquill',
-    description: 'Transparent pricing and structured process for immersive web and 3D experiences.',
+    description:
+      'Our transparent 4-step process and pricing for websites, MVPs, 3D walkthroughs, and AR experiences.',
     type: 'website',
+    url: 'https://opsquill.qzz.io/process-pricing',
+    images: [
+      {
+        url: '/images/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Opsquill Process & Pricing',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Process & Pricing | Opsquill',
+    description:
+      'Our transparent 4-step process and pricing for websites, MVPs, 3D walkthroughs, and AR experiences.',
+    images: ['/images/og-image.png'],
   },
 }
 
@@ -160,10 +189,10 @@ export default function ProcessPricingPage() {
       <section className="py-12 md:py-16">
         <div className="max-w-[1920px] mx-auto px-6 sm:px-10 lg:px-16">
           <h2 className="heading-serif text-3xl md:text-4xl text-white mb-16 text-center" style={{ fontFamily: 'var(--font-playfair)' }}>Our Creative Process</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
             {processSteps.map((step) => (
               <div key={step.step} className="glass-card-hover p-6">
-                <div className="flex flex-col items-center lg:items-start">
+                <div className="flex flex-col items-start">
                   <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#c8a97e] to-[#d4b896] text-[#0a0a0a] flex items-center justify-center font-bold text-lg mb-4">
                     {step.step}
                   </div>
@@ -194,7 +223,7 @@ export default function ProcessPricingPage() {
             <p className="text-white/50 text-lg">Value-based pricing tailored to your space and goals</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
             {pricingTiers.map((tier, idx) => (
               <div
                 key={idx}
